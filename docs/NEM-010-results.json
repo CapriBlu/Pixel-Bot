@@ -1,0 +1,2902 @@
+[
+  {
+    "i": 1,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.078,
+      "simulation": true,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": true
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.921,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 2,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 5.735,
+      "simulation": true,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 5.735,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 3,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.875,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.875,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 4,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.375,
+      "simulation": true,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.375,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 5,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.782,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.782,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 6,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.812,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "approve",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.812,
+      "simulation": true,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 7,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.312,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.312,
+      "simulation": false,
+      "reasons": [
+        "check_evidence",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 8,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.594,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.547,
+      "simulation": false,
+      "reasons": [
+        "check_evidence",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 9,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.89,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.89,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 10,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.14,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.14,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 11,
+    "before": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 1,
+      "seconds": 4.922,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.609,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 12,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.047,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.047,
+      "simulation": false,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 13,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.61,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.61,
+      "simulation": false,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 14,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.563,
+      "simulation": true,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.563,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 15,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.282,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.282,
+      "simulation": false,
+      "reasons": [
+        "triage_differs"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 16,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.36,
+      "simulation": true,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.36,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 17,
+    "before": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.375,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.375,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "approve"
+  },
+  {
+    "i": 18,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.985,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.985,
+      "simulation": false,
+      "reasons": [
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 19,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.406,
+      "simulation": true,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.406,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 20,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.922,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.546,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 21,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.828,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.828,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 22,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.125,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.125,
+      "simulation": false,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 23,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.125,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.125,
+      "simulation": false,
+      "reasons": [
+        "triage_differs"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 24,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.328,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.75,
+      "simulation": false,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 25,
+    "before": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.531,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.374,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 26,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.343,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.343,
+      "simulation": false,
+      "reasons": [
+        "rules_differ",
+        "check_evidence",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 27,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.391,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 10.689,
+      "simulation": false,
+      "reasons": [
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 28,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.844,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.844,
+      "simulation": false,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 29,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.422,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.422,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 30,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.719,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.719,
+      "simulation": false,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 31,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.5,
+      "simulation": false,
+      "reasons": [],
+      "retries": 2,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 10.97,
+      "simulation": false,
+      "reasons": [
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 2,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 32,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.594,
+      "simulation": true,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": true
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.517,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "approve"
+  },
+  {
+    "i": 33,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.735,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.735,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 34,
+    "before": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.484,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.484,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 35,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.703,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.703,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 36,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.094,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.094,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 37,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.781,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.781,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 38,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.313,
+      "simulation": true,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.313,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 39,
+    "before": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 0,
+      "seconds": 3.454,
+      "simulation": true,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 10.829,
+      "simulation": false,
+      "reasons": [
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 2,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 40,
+    "before": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.063,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.063,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 41,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.828,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.828,
+      "simulation": false,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 42,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.953,
+      "simulation": true,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": true
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.328,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 43,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.937,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.937,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 44,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.891,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 10.688,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "approve"
+  },
+  {
+    "i": 45,
+    "before": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 1,
+      "seconds": 4.484,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 1,
+      "seconds": 4.484,
+      "simulation": false,
+      "reasons": [
+        "incomplete"
+      ],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 46,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.5,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 10.172,
+      "simulation": false,
+      "reasons": [
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 47,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.344,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.344,
+      "simulation": false,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "approve"
+  },
+  {
+    "i": 48,
+    "before": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 0,
+      "seconds": 3.0,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.641,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 49,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.859,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.859,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 50,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.64,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.64,
+      "simulation": false,
+      "reasons": [
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 51,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.281,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.687,
+      "simulation": false,
+      "reasons": [
+        "check_evidence",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 52,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.985,
+      "simulation": true,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.985,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 53,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.172,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.172,
+      "simulation": false,
+      "reasons": [
+        "check_evidence",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 54,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.218,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.218,
+      "simulation": false,
+      "reasons": [
+        "check_evidence",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 55,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.047,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.047,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 56,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 10.328,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 3,
+      "seconds": 7.844,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "incomplete"
+      ],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 57,
+    "before": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 4,
+      "seconds": 8.968,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 4,
+      "seconds": 9.062,
+      "simulation": false,
+      "reasons": [
+        "incomplete"
+      ],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 58,
+    "before": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 1,
+      "seconds": 4.953,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 10.156,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 59,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.875,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.875,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 60,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.891,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.891,
+      "simulation": false,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 61,
+    "before": {
+      "status": "approve",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.828,
+      "simulation": true,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": true
+    },
+    "after": {
+      "status": "approve",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.828,
+      "simulation": true,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 62,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.0,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.392,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 63,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 5.875,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 5.875,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 64,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.75,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.75,
+      "simulation": false,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 65,
+    "before": {
+      "status": "approve",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.953,
+      "simulation": true,
+      "reasons": [],
+      "retries": 1,
+      "hit": true,
+      "candidate": true
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.017,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "approve"
+  },
+  {
+    "i": 66,
+    "before": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 0,
+      "seconds": 3.422,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.797,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "approve"
+  },
+  {
+    "i": 67,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.063,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.063,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 68,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.578,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.578,
+      "simulation": false,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 69,
+    "before": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 3,
+      "seconds": 8.25,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 10.813,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 70,
+    "before": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 1,
+      "seconds": 6.281,
+      "simulation": false,
+      "reasons": [],
+      "retries": 2,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 12.171,
+      "simulation": false,
+      "reasons": [
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 2,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 71,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.203,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.203,
+      "simulation": false,
+      "reasons": [
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 72,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.594,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.594,
+      "simulation": false,
+      "reasons": [
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 73,
+    "before": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.953,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.374,
+      "simulation": false,
+      "reasons": [
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 74,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.719,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.719,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 75,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.75,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.75,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 76,
+    "before": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.344,
+      "simulation": false,
+      "reasons": [],
+      "retries": 2,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 10.875,
+      "simulation": false,
+      "reasons": [
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 2,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 77,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.547,
+      "simulation": true,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": true
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.594,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "approve"
+  },
+  {
+    "i": 78,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.703,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.703,
+      "simulation": false,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 79,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.86,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.86,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 80,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.391,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.391,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 81,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.703,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.703,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 82,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.109,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.109,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 83,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.187,
+      "simulation": true,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.187,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 84,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.734,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.734,
+      "simulation": false,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 85,
+    "before": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 0,
+      "seconds": 3.078,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 10.343,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "check_evidence",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 86,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.703,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.703,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 87,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.125,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.125,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 88,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.531,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.531,
+      "simulation": false,
+      "reasons": [
+        "rules_differ",
+        "check_evidence",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 89,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.438,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.438,
+      "simulation": false,
+      "reasons": [
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "approve"
+  },
+  {
+    "i": 90,
+    "before": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.422,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.422,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 91,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.25,
+      "simulation": true,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.25,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 92,
+    "before": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 4,
+      "seconds": 8.187,
+      "simulation": true,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "approve",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.547,
+      "simulation": true,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": true,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 93,
+    "before": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 2,
+      "seconds": 5.656,
+      "simulation": false,
+      "reasons": [],
+      "retries": 2,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 2,
+      "seconds": 6.407,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "check_evidence",
+        "incomplete"
+      ],
+      "retries": 2,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 94,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.641,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.641,
+      "simulation": false,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 95,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.219,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.219,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": true,
+      "candidate": false
+    },
+    "label": "escalate"
+  },
+  {
+    "i": 96,
+    "before": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.281,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.281,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "check_evidence",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "revise"
+  },
+  {
+    "i": 97,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.281,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.781,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "approve"
+  },
+  {
+    "i": 98,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.5,
+      "simulation": false,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.5,
+      "simulation": false,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "approve"
+  },
+  {
+    "i": 99,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.312,
+      "simulation": true,
+      "reasons": [],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 7.312,
+      "simulation": true,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 0,
+      "hit": false,
+      "candidate": true
+    },
+    "label": "approve"
+  },
+  {
+    "i": 100,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.015,
+      "simulation": false,
+      "reasons": [],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.984,
+      "simulation": false,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 1,
+      "hit": false,
+      "candidate": false
+    },
+    "label": "approve"
+  }
+]
