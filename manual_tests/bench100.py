@@ -49,7 +49,7 @@ def demo():
         if proc.poll() is not None:
             raise SystemExit("Server arrestato.")
 
-        from pixel_bot.magi.nemotron import deliberate
+        from pixel_bot.magi.nemotron import _consult as deliberate
         from pixel_bot.magi.models import MagiProposal
         from pixel_bot.magi.providers import build_default_providers
         from pixel_bot.magi.council import MagiCouncil

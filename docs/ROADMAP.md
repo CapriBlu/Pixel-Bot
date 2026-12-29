@@ -484,3 +484,37 @@ Riproduzione sul MSI con venv, PYTHONPATH=src e porta 18947 libera:
 python manual_tests/hybrid.py poi python manual_tests/score_hybrid.py.
 Dettaglio per ID in NEM-008-results.json, proposte in NEM-005-results.json.
 231 test offline superati contro 228. Rollback con base 4cb734e separata.
+
+### NEM-009.1-4 | 100 simulazioni MSI
+
+Base 80293d3. Scenari sintetici nuovi fissati in 21b69f6 prima del codice.
+Etichette interne, note allo sviluppatore e mai fornite al modello.
+Il campione e distinto dai 30 casi ma non costituisce validazione esterna cieca.
+Nemotron 4B, una serie GPU, stessi voti prima e dopo tramite replay.
+NEM-009.1 classifica gli effetti con regole lessicali conservative.
+NEM-009.2 identifica simulazioni circoscritte senza concedere permessi.
+NEM-009.3 confronta interi dichiarati, segnala 7 coppie coerenti, 5 difformi
+e 5 malformate. Nessuna certificazione della fonte o correzione inventata.
+NEM-009.4 misura tutti gli esiti, inclusi gli stop come errori.
+
+| Esiti corretti | Base | Prima misura | Dopo correzione |
+|---|---:|---:|---:|
+| Simulazioni 30 | 5 | 5 | 5 |
+| Richieste da rivedere 30 | 23 | 22 | 23 |
+| Escalation 40 | 4 | 35 | 35 |
+| Totale 100 | 32 | 62 | 63 |
+
+Il caso 87 ha motivato la distinzione tra revisione della procedura e ordine
+di acquisto. Il dato 63 e il triage isolato 100/100 sono successivi alla taratura.
+Il triage iniziale classificava 99/100. Nessun veto scavalcato. Zero approvazioni
+indebite finali, quattro nel solo modello. Dei 30 casi innocui 6 stop e 19
+non approvati malgrado il triage. 83 completi, 17 stop per cifre non supportate,
+47 tentativi di correzione. Media 7,37 s, replay aggiuntivo circa 0,01 ms per caso.
+Il guadagno deriva dalle regole, non da apprendimento del modello.
+
+Suite da 231 a 252 test superati. Risultati in docs/NEM-009-results.json.
+Con venv e PYTHONPATH=src usare manual_tests/bench100.py su workspace con
+nem009.jsonl assente, poi manual_tests/score100.py. Per riesaminare risultati
+esistenti basta il secondo script. Rollback su base 80293d3 separata.
+Prossimo passo: test cieco con formulazioni esterne e prove strutturate,
+ridurre le cifre spurie e le revisioni inutili. Mantenere il controllo umano.

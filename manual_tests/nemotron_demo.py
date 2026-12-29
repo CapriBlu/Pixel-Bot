@@ -62,6 +62,9 @@ def demo():
         print("Motivazioni diverse:", meta.get("distinct_reasons", 0))
         for name, flags in meta.get("review_flags", {}).items():
             print("Da approfondire", name, ", ".join(flags))
+        print("Valutazione preliminare:", meta["reason"], "| Evidenze:", meta["evidence_check"])
+        if meta.get("preflight") == "approve":
+            print("Candidato per sola simulazione. Nessuna autorizzazione operativa.")
         if meta.get("disagreement"):
             print("Esito delle regole:", meta["rules_status"])
             for role, note in meta["cross_check"].items():

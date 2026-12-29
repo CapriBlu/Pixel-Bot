@@ -119,7 +119,7 @@ def messages(role, proposal, peers, correction):
             {"role": "user", "content": json.dumps(data, ensure_ascii=False, separators=(",", ":"))}]
 
 
-def deliberate(proposal: MagiProposal, client: LocalLlama) -> MagiDecision:
+def _consult(proposal: MagiProposal, client: LocalLlama) -> MagiDecision:
     """One isolated run. Any failure, including in round one, stops the council."""
     stats = {"provider": "nemotron", "dry_run": True, "advisory": True,
              "attempts": 0, "valid": 0, "retries": 0, "recovered": 0}
@@ -215,3 +215,9 @@ def deliberate(proposal: MagiProposal, client: LocalLlama) -> MagiDecision:
                             "Consultazione interrotta. Revisione umana necessaria.",
                             "Verificare il codice diagnostico prima di riprovare.",
                             requires_creator_review=True, metadata={**stats, "error": reason})
+
+
+def deliberate(proposal: MagiProposal, client: LocalLlama) -> MagiDecision:
+    from .risk import annotate
+
+    return annotate(_consult(proposal, client))
