@@ -330,3 +330,19 @@ Il primo traguardo operativo è:
 > Pixel Bot deve riuscire a completare e registrare un loop visivo sicuro con memoria persistente e backend AI condiviso.
 
 Fino al raggiungimento dei criteri di uscita del breve periodo, le nuove funzionalità devono essere considerate secondarie rispetto a stabilità, sicurezza, test, osservabilità e resilienza.
+
+### MAGI e Nemotron locale • simulazione della Milestone 0.3
+
+NEM-001–004 coprono audit, client locale, pareri in due turni e validazione.
+La [scheda di collaudo](NEMOTRON.md) riporta i risultati, i limiti e il rollback.
+Il provider resta facoltativo e consultivo. La qualità dei giudizi su casi con
+prove e vincoli espliciti richiede una verifica umana prima di ogni estensione.
+
+- [ ] NEM-005. Misurare risorse e qualità su casi etichettati, con confronto
+  fra regole e modello. Verificare anche la stabilità su ripetizioni.
+- [ ] NEM-006. Valutare gestione del processo, inattività e rilascio GPU.
+  La demo manuale non configura un servizio né l'avvio con Windows.
+- [ ] NEM-007. Progettare memoria separata, cancellazione e consenso esplicito.
+- [ ] NEM-008–012. Valutare in ordine lettura documentale, Developer Agent,
+  HUB, più modelli e miglioramento supervisionato. Ogni estensione richiede
+  test, autorizzazioni e revisione dedicati.
