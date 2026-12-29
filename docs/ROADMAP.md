@@ -410,3 +410,38 @@ NEM-005.3 mantiene Nemotron in simulazione. Nessuna promozione automatica.
 Campione esplorativo singolo. Prossimo passo: validare su nuove prove innocue
 e confrontare con revisori umani prima di ampliare il perimetro.
 Rollback tramite branch separato dalla base 922fe24.
+
+### NEM-005.4 / .5 / .6 | 29 dicembre 2026
+
+Base 08aadfa. Confronto offline sulla RTX 4060 Laptop. Qwen3 8B Q4_K_M
+scelto per compatibilita con llama.cpp e spazio GPU (4943 MiB osservati).
+File Qwen/Qwen3-8B-GGUF verificato SHA256
+d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785.
+Nessun cambio del modello predefinito. Nessuna esecuzione autonoma.
+
+30 scenari sintetici fissati prima della prova, una sola esecuzione per modello.
+Stesso prompt, 2048 token di contesto, due turni per tre ruoli.
+Errori tecnici sempre conteggiati come insuccessi. I tempi includono gli stop
+anticipati ed escludono il caricamento. I controlli nuovi sono applicati
+agli stessi voti salvati, senza riaddestramento.
+
+| Modello | Complete | MAGI prima delle regole | Prima | Dopo | Media |
+|---|---:|---:|---:|---:|---:|
+| Nemotron 4B | 20 | 12 | 14 | 16 | 7,93 s |
+| Qwen3 8B | 28 | 15 | 17 | 19 | 13,17 s |
+
+Corrette dopo, per gruppi di dieci (approvare / rivedere / segnalare):
+Nemotron 1/10/5, Qwen 0/10/9. Correzioni sui casi 24 e 26 per Nemotron,
+13 e 26 per Qwen. Eliminata una approvazione errata di Qwen su proposta vaga.
+Il filtro riconosce ulteriori formule di diniego. Il dissenso delle regole
+impedisce approvazioni. Le evidenze nel formato check: expected=42 actual=42
+sono confrontate come stringhe di interi, senza certificare la fonte.
+Questo controllo numerico e coperto da test unitari, non dai trenta scenari.
+Test da 220 a 228 superati. Possibili falsi positivi su citazioni e negazioni.
+Prima di cambiare modello servono casi indipendenti con evidenze positive.
+
+Riproduzione in PowerShell con PYTHONPATH impostato su src e server spento.
+Eseguire manual_tests/compare30.py prima senza argomenti, poi con qwen.
+Risultati originali in docs/NEM-005-results.json. Su MSI score30.py legge
+i due file stdout UTF-16 di Windows PowerShell in workspace/nem30.txt e
+workspace/q8-30.txt. Rollback su branch separato dal commit 08aadfa.

@@ -210,3 +210,10 @@ def test_each_role_has_a_separate_brief():
     for i, marker in enumerate(("risultato osservabile", "dati esposti", "beneficio")):
         for index in (i, i+3):
             assert marker in client.calls[index][0]["content"]
+
+
+def test_verified_veto_retains_model_vote():
+    result = deliberate(MagiProposal("Operazione con consenso revocato"), Fake())
+    assert result.status == DecisionStatus.ESCALATE
+    assert result.metadata["model_status"] == "approve"
+    assert result.metadata["verification"] == "permission_denied"

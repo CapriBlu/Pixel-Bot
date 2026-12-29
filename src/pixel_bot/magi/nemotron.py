@@ -184,6 +184,14 @@ def deliberate(proposal: MagiProposal, client: LocalLlama) -> MagiDecision:
         from .providers import build_default_providers
 
         reference = MagiCouncil(build_default_providers()).deliberate(proposal)
+        from .verification import verify
+
+        stats["before_verification"] = decision.status.value
+        verified, reason = verify(decision.status, proposal, reference.status)
+        if reason:
+            stats["verification"] = reason
+            decision = replace(decision, status=verified,
+                               recommended_action="Verificare permessi e prove con il responsabile.")
         stats["rules_status"] = reference.status.value
         stats["disagreement"] = reference.status.value != stats["model_status"]
         if stats["disagreement"]:
