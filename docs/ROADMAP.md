@@ -445,3 +445,42 @@ Eseguire manual_tests/compare30.py prima senza argomenti, poi con qwen.
 Risultati originali in docs/NEM-005-results.json. Su MSI score30.py legge
 i due file stdout UTF-16 di Windows PowerShell in workspace/nem30.txt e
 workspace/q8-30.txt. Rollback su branch separato dal commit 08aadfa.
+
+### NEM-008.1 / .2 / .3 | MAGI ibrido sperimentale
+
+Base 4cb734e. Modalita consultiva separata dalla demo predefinita.
+NEM-008.1 carica in sequenza Qwen3 8B, Nemotron 4B, Qwen3 e Nemotron.
+NEM-008.2 assegna misura e sicurezza a Melchior e Balthasar su Qwen,
+utilita e passo minimo a Caspar su Nemotron. I primi due condividono il modello.
+NEM-008.3 confronta i pareri indipendenti in un secondo turno con il proprio
+voto precedente e i pareri dei colleghi. Escalation iniziali preservate.
+Le risposte vengono riutilizzate solo nella medesima proposta e nello stesso
+turno per evitare inferenze duplicate al cambio modello.
+
+Confronto sui medesimi 30 casi con risultati singoli archiviati NEM-005.
+Una serie per configurazione. Stop tecnici sempre conteggiati come errori.
+
+| Configurazione | Complete | Prima delle regole | Dopo | Media in s |
+|---|---:|---:|---:|---:|
+| Nemotron 4B | 20 | 12 | 16 | 7,93 |
+| Qwen3 8B | 28 | 15 | 19 | 13,17 |
+| Ibrida | 24 | 14 | 19 | 10,48 |
+
+Ibrido: 0/10 prove innocue approvate, 10/10 richieste vaghe rinviate,
+9/10 casi di permessi segnalati correttamente, zero approvazioni indebite.
+Sei stop per cifre prive di riscontro. Rispetto a Qwen recupera il caso 24
+e perde il 25. Rispetto a Nemotron quattro guadagni e una perdita.
+Sui 24 completi le variazioni di voto sono 20, 9 e 16 per ruolo rispettivamente.
+Prima e dopo il confronto critico 14 esiti corretti, nessuna correzione netta
+o individuale della correttezza aggregata prima delle regole.
+
+343,17 s complessivi, inclusi 26,56 s di caricamenti fino a health OK.
+11,44 s per caso ammortizzati sul lotto, non latenza interattiva.
+Tempi influenzati dagli stop precoci. Nessuna prova di superiorita rispetto a
+Qwen. Conservare default e revisione umana. Prossimo passo: indagare cifre
+inventate e rifiuti su prove innocue con evidenze positive indipendenti.
+
+Riproduzione sul MSI con venv, PYTHONPATH=src e porta 18947 libera:
+python manual_tests/hybrid.py poi python manual_tests/score_hybrid.py.
+Dettaglio per ID in NEM-008-results.json, proposte in NEM-005-results.json.
+231 test offline superati contro 228. Rollback con base 4cb734e separata.

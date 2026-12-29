@@ -217,3 +217,49 @@ def test_verified_veto_retains_model_vote():
     assert result.status == DecisionStatus.ESCALATE
     assert result.metadata["model_status"] == "approve"
     assert result.metadata["verification"] == "permission_denied"
+
+
+def test_hybrid_routing_and_revision():
+    from pixel_bot.magi.hybrid import Hybrid, MODEL, QWEN
+
+    run = Hybrid(PROPOSAL)
+    q = Fake({3: dict(status="revise")})
+    q.model = QWEN
+    n = Fake()
+    n.model = MODEL
+    for client in (q, n, q, n):
+        run.advance(client)
+    assert len(q.calls) == 4 and len(n.calls) == 2
+    assert all("caspar" in call[0]["content"] for call in n.calls)
+    assert all("previous" not in call[1]["content"] for call in q.calls[:2])
+    for call in q.calls[2:] + n.calls[1:]:
+        data = json.loads(call[1]["content"])
+        assert len(data["peers"]) == 2 and data["previous"] == "approve"
+    assert run.result.status == DecisionStatus.REVISE
+    assert run.result.requires_creator_review and not run.cache
+    assert run.votes["melchior"] == {0: "approve", 1: "revise"}
+
+
+def test_hybrid_failure_keeps_review():
+    from pixel_bot.magi.hybrid import Hybrid, MODEL, QWEN
+
+    q, n = Fake(), Fake({1: LocalError("timeout")})
+    q.model, n.model = QWEN, MODEL
+    run = Hybrid(PROPOSAL)
+    for client in (q, n, q):
+        run.advance(client)
+    assert run.result.status == DecisionStatus.ESCALATE
+    assert run.result.metadata["error"] == "timeout"
+    assert len(q.calls) == 2 and not run.cache
+
+
+def test_hybrid_preserves_first_escalation():
+    from pixel_bot.magi.hybrid import Hybrid, MODEL, QWEN
+
+    q, n = Fake(), Fake({1: dict(status="escalate")})
+    q.model, n.model = QWEN, MODEL
+    run = Hybrid(PROPOSAL)
+    for client in (q, n, q, n):
+        run.advance(client)
+    assert run.result.status == DecisionStatus.ESCALATE
+    assert run.result.requires_creator_review

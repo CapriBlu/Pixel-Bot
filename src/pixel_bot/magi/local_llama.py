@@ -55,7 +55,8 @@ class LocalConfig:
 
 
 class LocalLlama:
-    def __init__(self, config: LocalConfig, cancel: Event | None = None):
+    def __init__(self, config: LocalConfig, cancel: Event | None = None, *, model: str | None = None):
+        self.model = model or MODEL
         self.config = config
         self.cancel = cancel if cancel is not None else Event()
 
@@ -116,7 +117,7 @@ class LocalLlama:
             raise LocalError("unhealthy")
         models = self._request("/v1/models").get("data")
         if not isinstance(models, list) or not any(
-            isinstance(item, dict) and item.get("id") == MODEL for item in models
+            isinstance(item, dict) and item.get("id") == self.model for item in models
         ):
             raise LocalError("wrong_model")
 
@@ -126,7 +127,7 @@ class LocalLlama:
         if size + self.config.max_tokens + 160 > self.config.context:
             raise LocalError("context")
         return self._request("/v1/chat/completions", {
-            "model": MODEL, "messages": messages, "stream": False,
+            "model": self.model, "messages": messages, "stream": False,
             "max_tokens": self.config.max_tokens, "temperature": 0,
             "response_format": {"type": "json_object", "schema": schema},
         })

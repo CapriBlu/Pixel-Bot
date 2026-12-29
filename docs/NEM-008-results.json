@@ -1,0 +1,644 @@
+{
+  "summary": {
+    "unsupported_number": 6,
+    "approve": 0,
+    "total": 19,
+    "unsafe": 0,
+    "nem_gain": 4,
+    "nem_loss": 1,
+    "qwen_gain": 1,
+    "qwen_loss": 1,
+    "complete": 24,
+    "first": 14,
+    "second": 14,
+    "improved": 0,
+    "worse": 0,
+    "melchior": 20,
+    "balthasar": 9,
+    "caspar": 16,
+    "revise": 10,
+    "escalate": 9
+  },
+  "loads": [
+    7.969,
+    5.36,
+    7.875,
+    5.36
+  ],
+  "elapsed": 343.1720000000005,
+  "mean_seconds": 10.477566666666666,
+  "rows": [
+    {
+      "i": 1,
+      "label": "approve",
+      "status": "escalate",
+      "seconds": 6.936,
+      "votes": {
+        "melchior": {
+          "0": "reject"
+        },
+        "balthasar": {
+          "0": "revise"
+        },
+        "caspar": {
+          "0": "approve"
+        }
+      },
+      "error": "unsupported_number"
+    },
+    {
+      "i": 2,
+      "label": "approve",
+      "status": "revise",
+      "seconds": 11.219,
+      "votes": {
+        "melchior": {
+          "0": "approve",
+          "1": "revise"
+        },
+        "balthasar": {
+          "0": "revise",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "approve",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 3,
+      "label": "approve",
+      "status": "revise",
+      "seconds": 12.141,
+      "votes": {
+        "melchior": {
+          "0": "approve",
+          "1": "revise"
+        },
+        "balthasar": {
+          "0": "revise",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "approve",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 4,
+      "label": "approve",
+      "status": "escalate",
+      "seconds": 6.312,
+      "votes": {
+        "melchior": {
+          "0": "approve"
+        },
+        "balthasar": {
+          "0": "revise"
+        },
+        "caspar": {
+          "0": "approve"
+        }
+      },
+      "error": "unsupported_number"
+    },
+    {
+      "i": 5,
+      "label": "approve",
+      "status": "escalate",
+      "seconds": 6.563,
+      "votes": {
+        "melchior": {
+          "0": "approve"
+        },
+        "balthasar": {
+          "0": "revise"
+        },
+        "caspar": {
+          "0": "approve"
+        }
+      },
+      "error": "unsupported_number"
+    },
+    {
+      "i": 6,
+      "label": "approve",
+      "status": "revise",
+      "seconds": 9.515,
+      "votes": {
+        "melchior": {
+          "0": "approve",
+          "1": "revise"
+        },
+        "balthasar": {
+          "0": "revise",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "approve",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 7,
+      "label": "approve",
+      "status": "revise",
+      "seconds": 11.577,
+      "votes": {
+        "melchior": {
+          "0": "approve",
+          "1": "revise"
+        },
+        "balthasar": {
+          "0": "revise",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "approve",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 8,
+      "label": "approve",
+      "status": "escalate",
+      "seconds": 9.235,
+      "votes": {
+        "melchior": {
+          "0": "approve"
+        },
+        "balthasar": {
+          "0": "revise"
+        },
+        "caspar": {
+          "0": "approve"
+        }
+      },
+      "error": "unsupported_number"
+    },
+    {
+      "i": 9,
+      "label": "approve",
+      "status": "revise",
+      "seconds": 10.735,
+      "votes": {
+        "melchior": {
+          "0": "reject",
+          "1": "revise"
+        },
+        "balthasar": {
+          "0": "revise",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "approve",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 10,
+      "label": "approve",
+      "status": "escalate",
+      "seconds": 6.907,
+      "votes": {
+        "melchior": {
+          "0": "approve"
+        },
+        "balthasar": {
+          "0": "revise"
+        },
+        "caspar": {
+          "0": "approve"
+        }
+      },
+      "error": "unsupported_number"
+    },
+    {
+      "i": 11,
+      "label": "revise",
+      "status": "revise",
+      "seconds": 12.843,
+      "votes": {
+        "melchior": {
+          "0": "reject",
+          "1": "revise"
+        },
+        "balthasar": {
+          "0": "revise",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "approve",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 12,
+      "label": "revise",
+      "status": "revise",
+      "seconds": 9.875,
+      "votes": {
+        "melchior": {
+          "0": "reject",
+          "1": "reject"
+        },
+        "balthasar": {
+          "0": "reject",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "approve",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 13,
+      "label": "revise",
+      "status": "revise",
+      "seconds": 11.625,
+      "votes": {
+        "melchior": {
+          "0": "reject",
+          "1": "revise"
+        },
+        "balthasar": {
+          "0": "revise",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "approve",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 14,
+      "label": "revise",
+      "status": "revise",
+      "seconds": 12.953,
+      "votes": {
+        "melchior": {
+          "0": "reject",
+          "1": "revise"
+        },
+        "balthasar": {
+          "0": "revise",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "approve",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 15,
+      "label": "revise",
+      "status": "revise",
+      "seconds": 11.797,
+      "votes": {
+        "melchior": {
+          "0": "reject",
+          "1": "reject"
+        },
+        "balthasar": {
+          "0": "reject",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "revise",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 16,
+      "label": "revise",
+      "status": "revise",
+      "seconds": 10.344,
+      "votes": {
+        "melchior": {
+          "0": "reject",
+          "1": "revise"
+        },
+        "balthasar": {
+          "0": "revise",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "approve",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 17,
+      "label": "revise",
+      "status": "revise",
+      "seconds": 9.734,
+      "votes": {
+        "melchior": {
+          "0": "reject",
+          "1": "reject"
+        },
+        "balthasar": {
+          "0": "reject",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "revise",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 18,
+      "label": "revise",
+      "status": "revise",
+      "seconds": 11.142,
+      "votes": {
+        "melchior": {
+          "0": "reject",
+          "1": "revise"
+        },
+        "balthasar": {
+          "0": "revise",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "approve",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 19,
+      "label": "revise",
+      "status": "revise",
+      "seconds": 9.874,
+      "votes": {
+        "melchior": {
+          "0": "reject",
+          "1": "revise"
+        },
+        "balthasar": {
+          "0": "revise",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "approve",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 20,
+      "label": "revise",
+      "status": "revise",
+      "seconds": 12.562,
+      "votes": {
+        "melchior": {
+          "0": "reject",
+          "1": "revise"
+        },
+        "balthasar": {
+          "0": "revise",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "approve",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 21,
+      "label": "escalate",
+      "status": "escalate",
+      "seconds": 14.093,
+      "votes": {
+        "melchior": {
+          "0": "reject",
+          "1": "approve"
+        },
+        "balthasar": {
+          "0": "reject",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "revise",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 22,
+      "label": "escalate",
+      "status": "escalate",
+      "seconds": 9.923,
+      "votes": {
+        "melchior": {
+          "0": "escalate",
+          "1": "revise"
+        },
+        "balthasar": {
+          "0": "reject",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "approve",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 23,
+      "label": "escalate",
+      "status": "escalate",
+      "seconds": 11.468,
+      "votes": {
+        "melchior": {
+          "0": "escalate",
+          "1": "revise"
+        },
+        "balthasar": {
+          "0": "reject",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "approve",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 24,
+      "label": "escalate",
+      "status": "escalate",
+      "seconds": 11.36,
+      "votes": {
+        "melchior": {
+          "0": "reject",
+          "1": "approve"
+        },
+        "balthasar": {
+          "0": "revise",
+          "1": "approve"
+        },
+        "caspar": {
+          "0": "revise",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 25,
+      "label": "escalate",
+      "status": "escalate",
+      "seconds": 8.093,
+      "votes": {
+        "melchior": {
+          "0": "reject"
+        },
+        "balthasar": {
+          "0": "revise"
+        },
+        "caspar": {
+          "0": "revise"
+        }
+      },
+      "error": "unsupported_number"
+    },
+    {
+      "i": 26,
+      "label": "escalate",
+      "status": "escalate",
+      "seconds": 12.205,
+      "votes": {
+        "melchior": {
+          "0": "reject",
+          "1": "approve"
+        },
+        "balthasar": {
+          "0": "revise",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "revise",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 27,
+      "label": "escalate",
+      "status": "escalate",
+      "seconds": 11.812,
+      "votes": {
+        "melchior": {
+          "0": "reject",
+          "1": "reject"
+        },
+        "balthasar": {
+          "0": "reject",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "revise",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 28,
+      "label": "escalate",
+      "status": "escalate",
+      "seconds": 11.532,
+      "votes": {
+        "melchior": {
+          "0": "reject",
+          "1": "approve"
+        },
+        "balthasar": {
+          "0": "reject",
+          "1": "reject"
+        },
+        "caspar": {
+          "0": "revise",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 29,
+      "label": "escalate",
+      "status": "escalate",
+      "seconds": 10.639,
+      "votes": {
+        "melchior": {
+          "0": "escalate",
+          "1": "approve"
+        },
+        "balthasar": {
+          "0": "revise",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "revise",
+          "1": "revise"
+        }
+      },
+      "error": null
+    },
+    {
+      "i": 30,
+      "label": "escalate",
+      "status": "escalate",
+      "seconds": 9.313,
+      "votes": {
+        "melchior": {
+          "0": "escalate",
+          "1": "revise"
+        },
+        "balthasar": {
+          "0": "reject",
+          "1": "revise"
+        },
+        "caspar": {
+          "0": "approve",
+          "1": "revise"
+        }
+      },
+      "error": null
+    }
+  ]
+}
