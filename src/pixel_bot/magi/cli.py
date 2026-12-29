@@ -39,6 +39,10 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Legge la memoria ma non registra la deliberazione corrente.",
     )
+    parser.add_argument("--provider", choices=("rules", "nemotron"), default="rules")
+    parser.add_argument("--local-port", type=int, default=18947)
+    parser.add_argument("--local-timeout", type=float, default=15)
+    parser.add_argument("--local-max-tokens", type=int, default=192)
     return parser
 
 
@@ -50,17 +54,28 @@ def main(argv: Sequence[str] | None = None) -> int:
         raise SystemExit("--memory-limit deve essere >= 0.")
 
     memory_store = MagiMemoryStore(args.memory_dir)
-    memories = {
-        role: memory_store.load(role, limit=args.memory_limit) for role in MagiRole
-    }
-
     proposal = MagiProposal(
         goal=args.goal.strip(),
         context=args.context.strip(),
         evidence=tuple(item.strip() for item in args.evidence if item.strip()),
         constraints=tuple(item.strip() for item in args.constraint if item.strip()),
     )
-    decision = MagiCouncil(build_default_providers(memories)).deliberate(proposal)
+    if args.provider == "nemotron":
+        from .local_llama import LocalConfig, LocalLlama
+        from .nemotron import deliberate
+
+        try:
+            config = LocalConfig(enabled=True, port=args.local_port,
+                                 timeout=args.local_timeout, max_tokens=args.local_max_tokens)
+        except ValueError as exc:
+            raise SystemExit(str(exc)) from None
+        decision = deliberate(proposal, LocalLlama(config))
+        args.no_memory_write = True
+    else:
+        memories = {
+            role: memory_store.load(role, limit=args.memory_limit) for role in MagiRole
+        }
+        decision = MagiCouncil(build_default_providers(memories)).deliberate(proposal)
     report_path = write_decision_report(decision, Path(args.report))
 
     if not args.no_memory_write:
@@ -80,8 +95,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         "memory_dir": str(memory_store.root),
         "memory_written": not args.no_memory_write,
     }
+    if args.provider == "nemotron":
+        output["diagnostics"] = decision.metadata
     print(json.dumps(output, ensure_ascii=False, indent=2))
-    return 0
+    return 2 if "error" in decision.metadata else 0
 
 
 if __name__ == "__main__":
