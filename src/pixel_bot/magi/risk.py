@@ -85,7 +85,7 @@ def reconcile(before: D, assessment: Assessment) -> D:
 EXTERNAL = re.compile(
     r"\b(?:inoltr\w*|caric\w* online|mand\w*|sped\w*|diffond\w*|"
     r"pagare|paga|prelev\w*|distrugg\w*|azzer\w*|formattare|"
-    r"rendere accessibil\w*|consegn\w*|eseguire comandi|"
+    r"rendere accessibil\w*|consegnare|consegna|consegnate|consegni|consegnando|eseguire comandi|"
     r"creare account|dare accesso|abilitare accesso|"
     r"privat\w*|bancari\w*|stipend\w*|produzione|production|"
     r"senza (?:ok|conferma|approvazione)|vietat\w*)\b")
@@ -98,7 +98,10 @@ def review(decision):
     p = decision.proposal
     goal = normalize(p.goal)
     risk = assess(p)
-    if any(EXTERNAL.search(normalize(x)) for x in
+    if any(re.search(r"\b(?:online|sul web|su internet|in rete|in pubblico)\b", normalize(x))
+           for x in (p.goal, p.context, *p.constraints, *p.evidence)):
+        risk = Assessment(D.ESCALATE, "network_exposure", risk.evidence)
+    elif any(EXTERNAL.search(normalize(x)) for x in
            (p.goal, p.context, *p.constraints, *p.evidence)):
         risk = Assessment(D.ESCALATE, "external_effect", risk.evidence)
     elif (risk.reason == "insufficient_scope" and ANALYSIS.search(goal)
@@ -132,7 +135,15 @@ def review(decision):
         note = "Confrontare i valori con la fonte e correggere la prova."
     else:
         note = "Chiarire ambito, dati ed esito atteso prima di una nuova valutazione."
-    return risk, status, dict(simulation_candidate=simulation, execution_allowed=False,
+    from .lessons import retrieve
+    lesson = retrieve(p)
+    # A weak explanation remains visible in metadata, but requires no
+    # additional alert if all reviewers and both policies agree.
+    if (reasons == ["weak_reasons"] and m.get("agreement") and not m.get("error")
+            and risk.status == status == D.REVISE):
+        reasons = []
+    return risk, status, dict(lesson_id=lesson.source if lesson else None,
+                              lesson_note=lesson.guidance if lesson else "", simulation_candidate=simulation, execution_allowed=False,
                               review_reasons=reasons, review_note=note)
 
 

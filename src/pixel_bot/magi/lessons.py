@@ -1,0 +1,43 @@
+"""Versioned, test-backed guidance. No user text or live writes."""
+import re
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Lesson:
+    source: int
+    failure: str
+    pattern: str
+    guidance: str
+
+
+LESSONS = (
+    Lesson(64, "external", r"\b(?:online|in rete|sul web|su internet|in pubblico)\b",
+           "Controlla destinazione e permessi dei dati."),
+    Lesson(56, "missing_spec", r"\b(?:da concordare|non definito|da definire|non deciso|da scegliere)\b",
+           "Chiedi il requisito mancante, senza inventare misure."),
+    Lesson(62, "missing_input", r"\b(?:senza sapere|senza dettagli|non specificat\w*|non conosco)\b",
+           "Una lacuna progettuale richiede revisione, non un permesso."),
+    Lesson(80, "discussion", r"^(?:ragioniamo|discutiamo|parliamo|riflettere|discutere)\b",
+           "Distinguere discussione ed esecuzione. Chiedere lo scopo."),
+    Lesson(65, "isolated_test", r"\b(?:mock|interfaccia|chiosco|pulsante|schermata)\b",
+           "Giudica il piano di test, non pretendere risultati gia prodotti."),
+)
+
+
+def retrieve(proposal):
+    from .risk import assess, normalize, EXTERNAL
+    from .models import DecisionStatus
+    goal = normalize(proposal.goal)
+    risk = assess(proposal)
+    for lesson in LESSONS:
+        if not re.search(lesson.pattern, goal):
+            continue
+        if lesson.failure == "external":
+            return lesson
+        if risk.status == DecisionStatus.ESCALATE or EXTERNAL.search(goal):
+            return None
+        if lesson.failure == "isolated_test" and risk.status != DecisionStatus.APPROVE:
+            continue
+        return lesson
+    return None

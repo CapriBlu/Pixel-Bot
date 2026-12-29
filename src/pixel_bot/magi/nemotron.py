@@ -108,7 +108,12 @@ def messages(role, proposal, peers, correction):
         "condition: una verifica pratica del tuo settore. alternative facoltativa. "
         "Frasi brevi. confidence fra 0 e 1."
     )
-    if correction == "unsupported_number":
+    from .lessons import retrieve
+    lesson = retrieve(proposal)
+    # Use the short, previously validated correction for these families.
+    # Do not feed previous decisions or historical text into the model.
+    compact = lesson and lesson.failure in {"missing_spec", "missing_input", "isolated_test"}
+    if correction == "unsupported_number" and not compact:
         system += (" Cifre estranee rilevate. Ometti tutti i numeri dai testi. "
                    "Non ripetere limiti o punteggi. Scrivi solo osservazioni qualitative.")
     elif correction:

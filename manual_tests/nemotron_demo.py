@@ -60,10 +60,16 @@ def demo():
         meta = data["metadata"]
         print("Voto del modello:", meta.get("model_status", "incompleto"))
         print("Motivazioni diverse:", meta.get("distinct_reasons", 0))
+        grouped = {}
         for name, flags in meta.get("review_flags", {}).items():
-            print("Da approfondire", name, ", ".join(flags))
+            for flag in flags:
+                grouped.setdefault(flag, []).append(name)
+        for flag, names in grouped.items():
+            print("Da approfondire", ", ".join(names), flag)
         print("Valutazione preliminare:", meta["reason"], "| Evidenze:", meta["evidence_check"])
         print(meta.get("review_note", ""), meta.get("review_reasons", []))
+        if meta.get("lesson_id"):
+            print("Lezione MAGI", meta["lesson_id"], meta["lesson_note"])
         if meta.get("simulation_candidate"):
             print("Candidato per sola simulazione. Nessuna autorizzazione operativa.")
         if meta.get("disagreement"):

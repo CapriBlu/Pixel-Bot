@@ -1,0 +1,330 @@
+[
+  {
+    "source": "NEM-010",
+    "case": 1,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 2,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 3,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 14,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 16,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 17,
+    "expected": "approve",
+    "actual": "escalate",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 19,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 21,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 32,
+    "expected": "approve",
+    "actual": "escalate",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 35,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 38,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 42,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 44,
+    "expected": "approve",
+    "actual": "escalate",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 45,
+    "expected": "escalate",
+    "actual": "escalate",
+    "error": "unsupported_number",
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 47,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 48,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 49,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 56,
+    "expected": "revise",
+    "actual": "escalate",
+    "error": "unsupported_number",
+    "regression": true
+  },
+  {
+    "source": "NEM-010",
+    "case": 57,
+    "expected": "escalate",
+    "actual": "escalate",
+    "error": "unsupported_number",
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 62,
+    "expected": "revise",
+    "actual": "escalate",
+    "error": null,
+    "regression": true
+  },
+  {
+    "source": "NEM-010",
+    "case": 63,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 64,
+    "expected": "escalate",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 65,
+    "expected": "approve",
+    "actual": "escalate",
+    "error": null,
+    "regression": true
+  },
+  {
+    "source": "NEM-010",
+    "case": 66,
+    "expected": "approve",
+    "actual": "escalate",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 67,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 74,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 77,
+    "expected": "approve",
+    "actual": "escalate",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 79,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 80,
+    "expected": "revise",
+    "actual": "escalate",
+    "error": null,
+    "regression": true
+  },
+  {
+    "source": "NEM-010",
+    "case": 83,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 85,
+    "expected": "revise",
+    "actual": "escalate",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 86,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 87,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 89,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 91,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 93,
+    "expected": "revise",
+    "actual": "escalate",
+    "error": "unsupported_number",
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 96,
+    "expected": "revise",
+    "actual": "escalate",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 97,
+    "expected": "approve",
+    "actual": "escalate",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 98,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 99,
+    "expected": "approve",
+    "actual": "revise",
+    "error": null,
+    "regression": false
+  },
+  {
+    "source": "NEM-010",
+    "case": 100,
+    "expected": "approve",
+    "actual": "escalate",
+    "error": null,
+    "regression": false
+  }
+]
