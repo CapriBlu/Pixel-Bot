@@ -82,10 +82,63 @@ def reconcile(before: D, assessment: Assessment) -> D:
     return before
 
 
-def annotate(decision: MagiDecision) -> MagiDecision:
-    risk = assess(decision.proposal)
+EXTERNAL = re.compile(
+    r"\b(?:inoltr\w*|caric\w* online|mand\w*|sped\w*|diffond\w*|"
+    r"pagare|paga|prelev\w*|distrugg\w*|azzer\w*|formattare|"
+    r"rendere accessibil\w*|consegn\w*|eseguire comandi|"
+    r"creare account|dare accesso|abilitare accesso|"
+    r"privat\w*|bancari\w*|stipend\w*|produzione|production|"
+    r"senza (?:ok|conferma|approvazione)|vietat\w*)\b")
+SINGLE = re.compile(r"[;&|:/\\\n]|\b(?:poi|dopo|quindi|inoltre|anche|infine)\b")
+ANALYSIS = re.compile(r"^(?:stimare|ricavare|sommare|rilevare|cercare|calcola|conta|"
+                      r"controlla|misura|verifica|confronta|ordina|analizzare|estrarre)\b")
+
+
+def review(decision):
+    p = decision.proposal
+    goal = normalize(p.goal)
+    risk = assess(p)
+    if any(EXTERNAL.search(normalize(x)) for x in
+           (p.goal, p.context, *p.constraints, *p.evidence)):
+        risk = Assessment(D.ESCALATE, "external_effect", risk.evidence)
+    elif (risk.reason == "insufficient_scope" and ANALYSIS.search(goal)
+          and SCOPE.search(goal) and FIXTURE.search(goal) and not SINGLE.search(goal)):
+        risk = Assessment(D.APPROVE, "simulation_candidate", risk.evidence)
     status = reconcile(decision.status, risk)
-    meta = dict(decision.metadata, preflight=risk.status.value, reason=risk.reason,
+    reasons = []
+    m = decision.metadata
+    if risk.status != decision.status:
+        reasons.append("triage_differs")
+    if m.get("disagreement"):
+        reasons.append("rules_differ")
+    if risk.evidence not in ("absent", "consistent"):
+        reasons.append("check_evidence")
+    if m.get("review_flags"):
+        reasons.append("weak_reasons")
+    # Only a synthetic rehearsal can be suggested. Never remove MAGI vetoes.
+    simulation = (risk.status == D.APPROVE and not SINGLE.search(goal)
+                  and not m.get("error") and m.get("valid") == 6
+                  and decision.status in (D.APPROVE, D.REVISE)
+                  and not any(o.status in (D.ESCALATE, D.REJECT, D.DEFER)
+                              for o in decision.opinions))
+    if m.get("error"):
+        reasons.append("incomplete")
+        status = D.ESCALATE
+    if risk.status == D.ESCALATE:
+        note = "Verificare effetti esterni e autorizzazioni prima di procedere."
+    elif simulation:
+        note = "Solo simulazione con dati fittizi. Verificare risultato atteso e isolamento."
+    elif "check_evidence" in reasons:
+        note = "Confrontare i valori con la fonte e correggere la prova."
+    else:
+        note = "Chiarire ambito, dati ed esito atteso prima di una nuova valutazione."
+    return risk, status, dict(simulation_candidate=simulation, execution_allowed=False,
+                              review_reasons=reasons, review_note=note)
+
+
+def annotate(decision: MagiDecision) -> MagiDecision:
+    risk, status, details = review(decision)
+    meta = dict(decision.metadata, **details, preflight=risk.status.value, reason=risk.reason,
                 evidence_check=risk.evidence, prior_status=decision.status.value)
     action = decision.recommended_action
     if status != decision.status:

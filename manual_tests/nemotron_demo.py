@@ -63,7 +63,8 @@ def demo():
         for name, flags in meta.get("review_flags", {}).items():
             print("Da approfondire", name, ", ".join(flags))
         print("Valutazione preliminare:", meta["reason"], "| Evidenze:", meta["evidence_check"])
-        if meta.get("preflight") == "approve":
+        print(meta.get("review_note", ""), meta.get("review_reasons", []))
+        if meta.get("simulation_candidate"):
             print("Candidato per sola simulazione. Nessuna autorizzazione operativa.")
         if meta.get("disagreement"):
             print("Esito delle regole:", meta["rules_status"])

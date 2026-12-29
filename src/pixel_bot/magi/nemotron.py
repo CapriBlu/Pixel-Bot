@@ -108,7 +108,10 @@ def messages(role, proposal, peers, correction):
         "condition: una verifica pratica del tuo settore. alternative facoltativa. "
         "Frasi brevi. confidence fra 0 e 1."
     )
-    if correction:
+    if correction == "unsupported_number":
+        system += (" Cifre estranee rilevate. Ometti tutti i numeri dai testi. "
+                   "Non ripetere limiti o punteggi. Scrivi solo osservazioni qualitative.")
+    elif correction:
         system += f" Correggi errore {correction}. Rispetta tutti i campi e i limiti."
     data = {"proposal": proposal.to_dict(), "peers": [
         {"role": p.role.value, "status": p.status.value, "summary": p.summary,

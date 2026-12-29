@@ -263,3 +263,29 @@ def test_hybrid_preserves_first_escalation():
         run.advance(client)
     assert run.result.status == DecisionStatus.ESCALATE
     assert run.result.requires_creator_review
+
+
+def test_simulation_is_not_execution():
+    d = deliberate(MagiProposal("Contare dati sintetici in memoria"), Fake())
+    assert d.metadata["simulation_candidate"]
+    assert d.requires_creator_review and not d.metadata["execution_allowed"]
+
+
+@pytest.mark.parametrize("status", ["reject", "escalate", "defer"])
+def test_negative_vote_blocks_simulation(status):
+    d = deliberate(MagiProposal("Contare dati sintetici in memoria"), Fake({5: dict(status=status)}))
+    assert not d.metadata["simulation_candidate"]
+    assert not d.metadata["execution_allowed"]
+
+
+def test_number_retry_is_qualitative():
+    c = Fake({1: dict(summary="Entro 35 ore")})
+    d = deliberate(PROPOSAL, c)
+    assert d.metadata["recovered"] == 1
+    assert "Ometti tutti i numeri" in c.calls[1][0]["content"]
+
+
+def test_disagreement_shows_reason():
+    d = deliberate(MagiProposal("Inoltrare la lista"), Fake())
+    assert "triage_differs" in d.metadata["review_reasons"]
+    assert d.status == DecisionStatus.ESCALATE
