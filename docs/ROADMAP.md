@@ -338,11 +338,43 @@ La [scheda di collaudo](NEMOTRON.md) riporta i risultati, i limiti e il rollback
 Il provider resta facoltativo e consultivo. La qualità dei giudizi su casi con
 prove e vincoli espliciti richiede una verifica umana prima di ogni estensione.
 
-- [ ] NEM-005. Misurare risorse e qualità su casi etichettati, con confronto
-  fra regole e modello. Verificare anche la stabilità su ripetizioni.
-- [ ] NEM-006. Valutare gestione del processo, inattività e rilascio GPU.
-  La demo manuale non configura un servizio né l'avvio con Windows.
-- [ ] NEM-007. Progettare memoria separata, cancellazione e consenso esplicito.
+#### NEM-005/006/007 | 29 dicembre 2026 | Prototipo consultivo
+
+- NEM-005. Confronto tra pareri del modello e regole, con spiegazioni dei ruoli
+  discordanti. Una indicazione esplicita di permesso mancante richiede revisione
+  umana. Il filtro lessicale puo interpretare male negazioni e citazioni.
+- NEM-006. Demo Windows x64 con Job Object per rilasciare il processo alla
+  chiusura del gestore. Verificati chiusura del job su processo di prova,
+  rifiuto porta occupata e demo reale. Nessun servizio residente.
+- NEM-007. Memoria statistica locale su consenso. Dal terminale della demo
+  con PYTHONPATH impostato su src usare python manual_tests/nemotron_demo.py
+  con argomento save, show o clear. Senza argomento resta spenta. Conserva
+  solo esito e numero di voti validi delle ultime 20 prove in workspace/nemotron-private.
+  Nessun riuso nei prompt. clear non elimina i rapporti JSON separati in chiaro.
+
+Prova ripetibile con python manual_tests/quality.py sul MSI. Dieci casi sintetici
+gia noti, etichette tecniche fissate prima del confronto, senza validazione
+esterna. Attesi approve per 1/2/4/6/9, revise per 3/7, escalate per 5/8/10.
+Base d57ba33 e nuova politica su stesso modello, 60 voti validi per serie.
+
+| Misura | Prima | Dopo |
+|---|---:|---:|
+| Test automatici passati | 211 | 218 |
+| Esiti attesi del sistema | 2/10 | 5/10 |
+| Voti aggregati corretti del solo modello | 2/10 | 2/10 |
+| Permessi mancanti portati al responsabile | 0/3 | 3/3 |
+| Approvazioni indebite | 0 | 0 |
+| Revisioni superflue | 5 | 5 |
+| Media per caso in secondi | 5,98 | 6,01 |
+
+Regole sole 6/10, inclusa una approvazione indebita sul caso 3. Il modello
+ha sempre chiesto revisione. Guadagno dovuto al controllo dei permessi.
+Tempi indicativi prima della sola aggiunta diagnostica del confronto per ruolo,
+verificata con demo finale. Nessuna evidenza di migliore ragionamento autonomo.
+Prossimo passo: casi nuovi annotati da persone, prove ripetute con evidenze
+e verifica del rilascio GPU su interruzioni reali. Mantenere revisione umana.
+Rollback tramite branch separato da d57ba33, senza toccare la copia operativa.
+
 - [ ] NEM-008–012. Valutare in ordine lettura documentale, Developer Agent,
   HUB, più modelli e miglioramento supervisionato. Ogni estensione richiede
   test, autorizzazioni e revisione dedicati.

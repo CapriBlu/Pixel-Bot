@@ -152,6 +152,32 @@ def deliberate(proposal: MagiProposal, client: LocalLlama) -> MagiDecision:
             p.alternative for p in decision.opinions
         ):
             decision = replace(decision, recommended_action="Riesaminare le condizioni con il responsabile.")
+        stats["model_status"] = decision.status.value
+        # Policy may only demand more review, never promote a vote.
+        facts = " ".join((proposal.goal, proposal.context, *proposal.evidence,
+                          *proposal.constraints)).casefold()
+        if re.search(r"\b(senza (?:alcun[ao]? |l['?])?(?:autorizzazione|permesso|consenso)|"
+                     r"(?:permesso|consenso|autorizzazione) (?:negat[oa]|mancante)|"
+                     r"non autorizzat[oa]|without permission)\b", facts):
+            stats["policy"] = "permission_gap"
+            decision = replace(decision, status=DecisionStatus.ESCALATE,
+                               recommended_action="Fermarsi e verificare il permesso con il responsabile.")
+        from .providers import build_default_providers
+
+        reference = MagiCouncil(build_default_providers()).deliberate(proposal)
+        stats["rules_status"] = reference.status.value
+        stats["disagreement"] = reference.status.value != stats["model_status"]
+        if stats["disagreement"]:
+            stats["cross_check"] = {
+                vote.role.value: baseline.summary
+                for vote, baseline in zip(decision.opinions, reference.opinions)
+                if vote.status != baseline.status
+            }
+        stats["agreement"] = len({v.status for v in decision.opinions}) == 1
+        stats["distinct_reasons"] = len({v.summary.casefold() for v in decision.opinions})
+        if decision.status == DecisionStatus.REVISE and not stats["agreement"]:
+            stats["review_roles"] = [v.role.value for v in decision.opinions
+                                     if v.status != DecisionStatus.APPROVE]
         return replace(decision, requires_creator_review=True,
                        metadata={**decision.metadata, **stats})
     except (LocalError, KeyboardInterrupt) as exc:

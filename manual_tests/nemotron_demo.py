@@ -1,5 +1,7 @@
 """Interactive Windows dry run. The server lives only for this manual trial."""
 import json
+import sys
+from pixel_bot.magi.trial import bind_lifetime, history
 import socket
 import subprocess
 from pathlib import Path
@@ -11,6 +13,10 @@ from pixel_bot.magi.local_llama import MODEL, LocalConfig, LocalError, LocalLlam
 
 
 def demo():
+    root = Path("workspace/nemotron-private")
+    if sys.argv[1:] in (["show"], ["clear"]):
+        print(history(root, sys.argv[1]))
+        return 0
     folder = Path.home() / "AI" / "Nemotron-4B"
     server = folder / "llama-b13508-cuda12" / "llama-server.exe"
     if not server.is_file() or not (folder / MODEL).is_file():
@@ -30,7 +36,9 @@ def demo():
          "-np", "1", "--no-webui"],
         cwd=folder, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
+    release = None
     try:
+        release = bind_lifetime(proc)
         deadline = monotonic() + 40
         while proc.poll() is None and monotonic() < deadline:
             try:
@@ -49,12 +57,29 @@ def demo():
         for item in data["opinions"]:
             print(item["role"].upper(), item["status"], item["summary"])
             print("  Verifica richiesta:", *item["conditions"])
+        meta = data["metadata"]
+        print("Voto del modello:", meta.get("model_status", "incompleto"))
+        print("Motivazioni diverse:", meta.get("distinct_reasons", 0))
+        if meta.get("disagreement"):
+            print("Esito delle regole:", meta["rules_status"])
+            for role, note in meta["cross_check"].items():
+                print("Confronto", role, note)
+        if meta.get("policy"):
+            print("Controllo permessi:", data["recommended_action"])
         print("Rapporto:", report.resolve())
+        if sys.argv[1:] == ["save"]:
+            from types import SimpleNamespace
+            from pixel_bot.magi.models import DecisionStatus
+            rows = history(root, "save", SimpleNamespace(
+                status=DecisionStatus(data["status"]), metadata=meta))
+            print("Prove memorizzate:", len(rows))
         return code
     finally:
         if proc.poll() is None:
             proc.terminate()
             proc.wait(timeout=10)
+        if release:
+            release()
 
 
 if __name__ == "__main__":

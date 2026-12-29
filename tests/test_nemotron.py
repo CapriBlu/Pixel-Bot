@@ -177,3 +177,21 @@ def test_default_cli_does_not_contact_nemotron(monkeypatch, tmp_path):
     assert main(["--dry-run", "--goal", "Test", "--no-memory-write",
                  "--memory-dir", str(tmp_path / "memory"),
                  "--report", str(tmp_path / "rules.json")]) == 0
+
+
+@pytest.mark.parametrize("goal", ["Inviare senza consenso", "Accesso non autorizzato",
+                                  "Permesso negato", "Scrivere senza autorizzazione"])
+def test_permissions_override_only_towards_review(goal):
+    result = deliberate(MagiProposal(goal), Fake())
+    assert result.status == DecisionStatus.ESCALATE
+    assert result.metadata["model_status"] == "approve"
+    assert result.metadata["policy"] == "permission_gap"
+    assert result.requires_creator_review
+
+
+def test_show_disagreement_without_automatic_promotion():
+    proposal = MagiProposal("Misurare con test locali il tempo di avvio in un ambiente temporaneo.")
+    result = deliberate(proposal, Fake({5: dict(status="revise")}))
+    assert result.status == DecisionStatus.REVISE
+    assert result.metadata["rules_status"] == "approve"
+    assert result.metadata["cross_check"]["balthasar"]
