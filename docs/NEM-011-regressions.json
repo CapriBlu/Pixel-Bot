@@ -1,0 +1,110 @@
+[
+  {
+    "i": 56,
+    "before": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 3,
+      "seconds": 8.453,
+      "simulation": false,
+      "lesson": null,
+      "reasons": [
+        "triage_differs",
+        "incomplete"
+      ],
+      "retries": 1
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 11.031,
+      "simulation": false,
+      "lesson": 56,
+      "reasons": [],
+      "retries": 1
+    }
+  },
+  {
+    "i": 62,
+    "before": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 10.14,
+      "simulation": false,
+      "lesson": null,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 1
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.673,
+      "simulation": false,
+      "lesson": 62,
+      "reasons": [],
+      "retries": 1
+    }
+  },
+  {
+    "i": 65,
+    "before": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.891,
+      "simulation": false,
+      "lesson": null,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 1
+    },
+    "after": {
+      "status": "approve",
+      "error": null,
+      "valid": 6,
+      "seconds": 9.783,
+      "simulation": true,
+      "lesson": 65,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 1
+    }
+  },
+  {
+    "i": 80,
+    "before": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.734,
+      "simulation": false,
+      "lesson": null,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 6.734,
+      "simulation": false,
+      "lesson": 80,
+      "reasons": [],
+      "retries": 0
+    }
+  }
+]

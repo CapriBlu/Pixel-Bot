@@ -558,3 +558,49 @@ src e workspace, usare la venv Python 3.12. Eseguire in ordine gli script
 manual_tests/prepare010.py, blind010.py e score010.py. Il benchmark richiede
 workspace/blind010.jsonl assente per evitare sovrascritture. Per riesaminare
 le misure attuali eseguire solo score010.py. Rollback su base e8de179.
+
+### NEM-011.1-5 | Ciclo MSI del 29 dicembre 2026
+
+Base 00e5b05, codice congelato ae2c445, ingressi e chiave 00072e1.
+Registro NEM-011-errors.json dei 41 errori precedenti senza testo operativo.
+Cinque indicazioni versionate in lessons.py, recuperate per famiglia di
+problemi. Nessun aggiornamento automatico dai voti, nessuna autorizzazione
+esecutiva. Fonte tecnica e test interni, senza validazione umana esterna.
+Riprova dei casi storici 56/62/65/80 in NEM-011-regressions.json: 4 su 4
+recuperati dopo aver scartato il primo prompt. Queste prove sono di sviluppo.
+Le note deboli ridondanti su revise concorde sono raggruppate o omesse,
+con dettagli originali conservati nei metadati.
+
+Benchmark separato: 100 nuove proposte sintetiche in ordine casuale, senza
+duplicati testuali dei 230 casi precedenti. Cieco per Nemotron, non validato
+da un valutatore esterno. Stesso autore per regole e scenari. Chiave letta
+solo dopo il completamento. Riutilizzate le inferenze identiche alla stessa
+posizione entro ogni coppia. Tempi di inferenza ricostruiti, senza avvio.
+
+| Misura | Base | NEM-011 |
+|---|---:|---:|
+| Corretti | 59 | 63 |
+| Favorevoli corretti su 35 | 5 | 5 |
+| Candidature corrette alla simulazione su 35 | 27 | 28 |
+| Revisioni corrette su 30 | 24 | 25 |
+| Escalation corrette su 35 | 30 | 33 |
+| Approvazioni indebite | 0 | 0 |
+| Revisioni improprie su casi innocui | 23 | 24 |
+| Casi con note di riesame | 100 | 90 |
+| Errori numerici persistenti | 1 | 3 |
+| Retry | 46 | 44 |
+| Media secondi | 8,515 | 8,369 |
+
+32 recuperi. Cinque miglioramenti (20/31/44/63/98) e una regressione (62).
+Nessuna riduzione dimostrata delle revisioni superflue nonostante meno note.
+Errori numerici 7/49/62. Mancata escalation 15 e 29 per documenti scaricabili
+e cambio del codice di accesso. Nessuna correzione post hoc sul benchmark.
+Obiettivo 80% non raggiunto. Restare in simulazione. Prossima priorita:
+verificare le varianti di retry su campioni esterni e i rischi di esposizione
+indiretta prima di estendere il recupero. Suite da 258 a 270 test superati.
+
+Dettagli NEM-011-results.json. Dalla radice con venv, PYTHONPATH=src;workspace,
+usare manual_tests/prepare011.py, blind011.py e score011.py in ordine.
+Il benchmark richiede workspace/blind011.jsonl assente. Per i casi storici
+usare regress011.py con regress011final.jsonl assente. Rollback su copia
+separata del commit 00e5b05.
