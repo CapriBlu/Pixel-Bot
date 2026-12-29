@@ -60,6 +60,8 @@ def demo():
         meta = data["metadata"]
         print("Voto del modello:", meta.get("model_status", "incompleto"))
         print("Motivazioni diverse:", meta.get("distinct_reasons", 0))
+        for name, flags in meta.get("review_flags", {}).items():
+            print("Da approfondire", name, ", ".join(flags))
         if meta.get("disagreement"):
             print("Esito delle regole:", meta["rules_status"])
             for role, note in meta["cross_check"].items():

@@ -195,3 +195,18 @@ def test_show_disagreement_without_automatic_promotion():
     assert result.status == DecisionStatus.REVISE
     assert result.metadata["rules_status"] == "approve"
     assert result.metadata["cross_check"]["balthasar"]
+
+
+def test_repeated_reasons_and_generic_conditions_are_visible():
+    result = deliberate(PROPOSAL, Fake({5: dict(condition="Verifica pratica del settore")}))
+    assert result.metadata["review_flags"]["balthasar"] == [
+        "motivazione ripetuta", "verifica generica"]
+    assert result.requires_creator_review
+
+
+def test_each_role_has_a_separate_brief():
+    client = Fake()
+    deliberate(PROPOSAL, client)
+    for i, marker in enumerate(("risultato osservabile", "dati esposti", "beneficio")):
+        for index in (i, i+3):
+            assert marker in client.calls[index][0]["content"]
