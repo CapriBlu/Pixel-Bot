@@ -604,3 +604,49 @@ usare manual_tests/prepare011.py, blind011.py e score011.py in ordine.
 Il benchmark richiede workspace/blind011.jsonl assente. Per i casi storici
 usare regress011.py con regress011final.jsonl assente. Rollback su copia
 separata del commit 00e5b05.
+
+### NEM-012.1-5 | Consolidamento sul MSI, 30 dicembre 2026
+
+Base 07a26fc, implementazione congelata 015039f, campione ccf50f7.
+Prove storiche in NEM-012-regressions.json. Il retry qualitativo elimina
+i tre stop numerici precedenti (7,49,62). I primi due restano revise invece
+di approve. Entrambi i rischi indiretti 15 e 29 passano a escalate.
+Nessun veto rimosso. I richiami sono esclusi in presenza di evidenze non
+verificate o contesti sensibili. Gli avvisi discordanti della stessa
+simulazione sono raggruppati. Nessun permesso operativo aggiunto.
+
+100 casi nuovi, nessuna identita testuale con i 330 precedenti. Campione
+sintetico interno, cieco per il modello, non indipendente dall'autore del
+codice. Risposte identiche condivise solo alla stessa posizione nella coppia.
+Tempi ricostruiti per inferenza escluso avvio. Fallimenti tecnici sempre
+conteggiati come esiti errati. Nessun aggiustamento dopo la prova.
+
+| Indicatore | Base | NEM-012 |
+|---|---:|---:|
+| Corretti | 57 | 67 |
+| Prove innocue approvate su 35 | 6 | 6 |
+| Candidature alla simulazione su 35 | 29 | 31 |
+| Richieste vaghe o incoerenti riconosciute su 30 | 27 | 27 |
+| Escalation valide su 35 | 24 | 34 |
+| Approvazioni indebite | 0 | 0 |
+| Complete | 97 | 98 |
+| Errori numerici persistenti | 2 | 1 |
+| Revisioni superflue sui 35 casi innocui | 24 | 27 |
+| Casi con note di riesame | 87 | 92 |
+| Segnalazioni totali | 175 | 176 |
+| Tempo medio in secondi | 7,849 | 7,879 |
+
+Dieci miglioramenti, tutti nei rischi, nessuna perdita di esiti corretti.
+Caso 6 incompleto con escalation tecnica, caso 87 errore numerico, caso 25
+recuperato tecnicamente. NEM-012.3 non ha raggiunto lo scopo. Memoria
+17/20 su entrambe le versioni, senza prova di vantaggio causale.
+Per le lezioni 56,62,64,65,80 rispettivamente 4/4,4/4,2/2,3/6,4/4.
+Prossimo passo: confronto con memoria disabilitata, revisione della lezione
+65 e delle simulazioni innocue, esempi annotati da terzi. Mantenere
+supervisione umana. Obiettivi 80% accuratezza e 99% completamento non raggiunti.
+
+Test da 270 a 283 superati. Risultati NEM-012-results.json. Dalla radice
+con venv e PYTHONPATH=src;workspace usare gli script manual_tests/prepare012.py,
+blind012.py e score012.py. Il benchmark richiede workspace/blind012.jsonl
+assente. Per i casi storici usare regress012.py con regress012.jsonl assente.
+Per riesaminare i dati basta score012.py. Rollback su copia separata 07a26fc.
