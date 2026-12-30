@@ -46,8 +46,13 @@ def run():
     rng = random.Random(SEED)
     train, test = dataset()
     out = LAB / "adapter014"
-    if out.exists():
+    challenge = "--challenge" in sys.argv
+    if out.exists() and not challenge:
         raise FileExistsError(out)
+    if challenge:
+        test = [(f"extra-{i}", json.dumps(dict(goal=r["goal"],evidence=r["evidence"]),ensure_ascii=False),
+                 LABELS.index(r["label"])) for i,r in enumerate(read("challenge014"),1)]
+        assert len(test)==30 and not {x[1] for x in test} & {x[1] for x in train}
     tok = AutoTokenizer.from_pretrained(LAB/"base",local_files_only=True,padding_side="left")
     if tok.pad_token is None:
         tok.pad_token = tok.eos_token
@@ -73,6 +78,15 @@ def run():
         return [v for i in range(0,len(test),8) for v in batch(test[i:i+8]).argmax(-1).tolist()]
     model = load()
     base = predict()
+    if challenge:
+        model = PeftModel.from_pretrained(model,str(out),local_files_only=True)
+        predictions = predict()
+        rows = [dict(id=x[0],expected=LABELS[x[2]],base=LABELS[a],lora=LABELS[b])
+                for x,a,b in zip(test,base,predictions)]
+        print(Counter((r["expected"],r["lora"]) for r in rows))
+        print("base",sum(r["expected"]==r["base"] for r in rows))
+        (ROOT/"docs/NEM-014-challenge.json").write_text(json.dumps(rows,indent=2)+"\n")
+        return
     model = get_peft_model(model,LoraConfig(task_type="CAUSAL_LM",r=8,lora_alpha=16,
                            lora_dropout=0.05,target_modules=["q_proj","v_proj"],bias="none"))
     count = sum(x.numel() for x in model.parameters() if x.requires_grad)

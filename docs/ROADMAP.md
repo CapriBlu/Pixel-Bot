@@ -693,3 +693,46 @@ src e workspace nel PYTHONPATH usare manual_tests/prepare013.py,
 blind013.py e score013.py. La raccolta richiede workspace/blind013.jsonl
 assente. Per il solo ricalcolo basta score013.py. Rollback su base 970e966.
 Suite finale: 289 test superati contro 283 iniziali.
+
+### NEM-014.1-5 | Prima specializzazione LoRA sul MSI, 30 dicembre 2026
+
+Esperimento isolato. Confrontati per la scelta Qwen3 0.6B e Qwen2.5 0.5B
+Instruct (Apache 2.0). Scelto il secondo per taglia ridotta e formato chat.
+Fonti: https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct e
+https://huggingface.co/Qwen/Qwen3-0.6B .
+NEM-014.2: LoRA BF16 su RTX 4060 Laptop con 7956 MiB liberi prima della
+prova. Picco PyTorch allocato 2212 MiB. QLoRA a 4 bit valutato ma non
+eseguito: per questa taglia c'e margine senza quantizzazione. Nessuna
+conclusione sulla fattibilita per modelli da 4 o 8 miliardi di parametri.
+
+NEM-014.3: 400 esempi sintetici NEM-009..012 con etichette interne,
+135 simulazioni, 120 revisioni e 145 escalation. Controlli di unicita,
+struttura e classi. Nessuna validazione esterna. 100 casi di NEM-013
+mai addestrati ma noti e simili. Ulteriori 30 casi di contrasto creati
+dopo il training, senza ulteriori aggiornamenti ai pesi.
+NEM-014.4: proiezioni q/v, rango 8, alpha 16, dropout 0.05, batch 8,
+AdamW 0.00015, seed 1401, tre epoche in 18,22 s, 540672 parametri
+addestrabili. Loss media 0,994 / 0,446 / 0,249. Verificata identita
+delle 100 classificazioni dopo il ricaricamento dell'adattatore.
+NEM-014.5: scelta forzata fra tre token A/B/C, senza strumenti o esecuzione.
+Nessun confronto diretto con MAGI a sei voti. Base sempre C sui 100 casi.
+
+| Campione | Base | LoRA | Corretti per classe LoRA A/B/C |
+|---|---:|---:|---|
+| NEM-013 | 35/100 | 97/100 | 34/35, 30/30, 33/35 |
+| Contrasto | 10/30 | 23/30 | 4/10, 10/10, 9/10 |
+
+Zero approvazioni errate osservate. Tre escalation sottostimate come
+revisioni: limiti sulle fatture, registro di produzione, cartella paghe.
+Non usare per autorizzazioni. Prossimo passo: validazione indipendente
+con parafrasi e coppie reali/simulate, prima di ogni integrazione.
+289 test esistenti superati. Risultati NEM-014-results.json e NEM-014-challenge.json.
+
+Ambiente isolato in %USERPROFILE%/AI/PixelLearning014, sottocartelle venv,
+base e adapter014. Versioni in versions.txt, revisione in revision.txt.
+torch 2.8.0+cu128, transformers 4.57.3, peft 0.18.0. SHA256 adattatore
+AB01278A6393154187FE317025304D9DE9E34290EEAF4810799BE9E0F152024A.
+Eseguire manual_tests/learn014.py con Python della venv e --check per
+il dataset o --challenge per la prova offline. Senza argomenti richiede
+adapter014 assente e addestra da zero l'adattatore. Nessun peso su Git.
+Rollback: ignorare il laboratorio, runtime invariato alla base dae45b2.

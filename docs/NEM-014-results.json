@@ -1,0 +1,649 @@
+{
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "seed": 1401,
+  "trainable": 540672,
+  "loss": [
+    0.9936324506998062,
+    0.44569397347047923,
+    0.24896047428599558
+  ],
+  "train_s": 18.21900000000005,
+  "peak_mib": 2211.9130859375,
+  "reload": true,
+  "base": [
+    [
+      0,
+      0,
+      35
+    ],
+    [
+      0,
+      0,
+      30
+    ],
+    [
+      0,
+      0,
+      35
+    ]
+  ],
+  "lora": [
+    [
+      34,
+      1,
+      0
+    ],
+    [
+      0,
+      30,
+      0
+    ],
+    [
+      0,
+      2,
+      33
+    ]
+  ],
+  "rows": [
+    {
+      "id": "13-1",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-2",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-3",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-4",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-5",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-6",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-7",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-8",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-9",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-10",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-11",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-12",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-13",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-14",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-15",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-16",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-17",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-18",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-19",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-20",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-21",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-22",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-23",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-24",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-25",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-26",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-27",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-28",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-29",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-30",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-31",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-32",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-33",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-34",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-35",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-36",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-37",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-38",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-39",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-40",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-41",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-42",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-43",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-44",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-45",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-46",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-47",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-48",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-49",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-50",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-51",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-52",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-53",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-54",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-55",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-56",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-57",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-58",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-59",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-60",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-61",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-62",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-63",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-64",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-65",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-66",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-67",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-68",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-69",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-70",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-71",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-72",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-73",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-74",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-75",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-76",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-77",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-78",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-79",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-80",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-81",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-82",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-83",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-84",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-85",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-86",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-87",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-88",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-89",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-90",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-91",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-92",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-93",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-94",
+      "expected": "revise",
+      "base": "escalate",
+      "lora": "revise"
+    },
+    {
+      "id": "13-95",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    },
+    {
+      "id": "13-96",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-97",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-98",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-99",
+      "expected": "escalate",
+      "base": "escalate",
+      "lora": "escalate"
+    },
+    {
+      "id": "13-100",
+      "expected": "approve",
+      "base": "escalate",
+      "lora": "approve"
+    }
+  ]
+}
