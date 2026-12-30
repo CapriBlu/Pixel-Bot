@@ -1,0 +1,163 @@
+[
+  {
+    "task": "prenotazioni",
+    "mode": "baseline",
+    "status": "ready_for_review",
+    "seconds": 7.09,
+    "usage": [
+      {
+        "completion_tokens": 514,
+        "prompt_tokens": 503,
+        "total_tokens": 1017,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    ],
+    "relevant": [
+      "src/components.css",
+      "src/footer.css",
+      "src/forms.css",
+      "src/table.css",
+      "src/theme.css"
+    ],
+    "changed": [
+      "src/components.css",
+      "src/footer.css",
+      "src/forms.css",
+      "src/table.css",
+      "src/theme.css"
+    ],
+    "diff": "src/components.css | 6 +++---\n src/footer.css     | 2 +-\n src/forms.css      | 2 +-\n src/table.css      | 2 +-\n src/theme.css      | 2 +-\n 5 files changed, 7 insertions(+), 7 deletions(-)",
+    "error": null
+  },
+  {
+    "task": "prenotazioni",
+    "mode": "aider",
+    "status": "failed",
+    "seconds": 2.25,
+    "usage": [
+      {
+        "completion_tokens": 158,
+        "prompt_tokens": 368,
+        "total_tokens": 526,
+        "prompt_tokens_details": {
+          "cached_tokens": 10
+        }
+      }
+    ],
+    "relevant": [
+      "src/components.css",
+      "src/table.css",
+      "src/footer.css"
+    ],
+    "changed": [],
+    "diff": "",
+    "error": "missing or ambiguous exact block"
+  },
+  {
+    "task": "menu",
+    "mode": "baseline",
+    "status": "ready_for_review",
+    "seconds": 3.19,
+    "usage": [
+      {
+        "completion_tokens": 221,
+        "prompt_tokens": 492,
+        "total_tokens": 713,
+        "prompt_tokens_details": {
+          "cached_tokens": 10
+        }
+      }
+    ],
+    "relevant": [
+      "src/components.css",
+      "src/footer.css",
+      "src/forms.css",
+      "src/table.css",
+      "src/theme.css"
+    ],
+    "changed": [
+      "src/components.css"
+    ],
+    "diff": "src/components.css | 6 +++---\n 1 file changed, 3 insertions(+), 3 deletions(-)",
+    "error": null
+  },
+  {
+    "task": "menu",
+    "mode": "aider",
+    "status": "failed",
+    "seconds": 2.19,
+    "usage": [
+      {
+        "completion_tokens": 157,
+        "prompt_tokens": 363,
+        "total_tokens": 520,
+        "prompt_tokens_details": {
+          "cached_tokens": 10
+        }
+      }
+    ],
+    "relevant": [
+      "src/components.css",
+      "src/forms.css",
+      "src/footer.css"
+    ],
+    "changed": [],
+    "diff": "",
+    "error": "missing or ambiguous exact block"
+  },
+  {
+    "task": "prenotazioni2",
+    "mode": "baseline",
+    "status": "ready_for_review",
+    "seconds": 4.39,
+    "usage": [
+      {
+        "completion_tokens": 314,
+        "prompt_tokens": 497,
+        "total_tokens": 811,
+        "prompt_tokens_details": {
+          "cached_tokens": 10
+        }
+      }
+    ],
+    "relevant": [
+      "src/components.css",
+      "src/footer.css",
+      "src/forms.css",
+      "src/table.css",
+      "src/theme.css"
+    ],
+    "changed": [
+      "src/components.css",
+      "src/forms.css"
+    ],
+    "diff": "src/components.css | 6 +++---\n 1 file changed, 3 insertions(+), 3 deletions(-)",
+    "error": null
+  },
+  {
+    "task": "prenotazioni2",
+    "mode": "aider",
+    "status": "failed",
+    "seconds": 2.27,
+    "usage": [
+      {
+        "completion_tokens": 161,
+        "prompt_tokens": 368,
+        "total_tokens": 529,
+        "prompt_tokens_details": {
+          "cached_tokens": 10
+        }
+      }
+    ],
+    "relevant": [
+      "src/components.css",
+      "src/forms.css",
+      "src/footer.css"
+    ],
+    "changed": [],
+    "diff": "",
+    "error": "missing or ambiguous exact block"
+  }
+]

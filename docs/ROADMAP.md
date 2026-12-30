@@ -860,3 +860,60 @@ Riproduzione offline dalla cartella manual_tests con venv PixelLearning014:
 learn017.py fit (solo con adapter17 assente), learn017.py test, score017.py.
 Risultati in NEM-017-results.json e pesi in PixelLearning017 fuori da Git.
 298 test superati inclusi nove nuovi controlli. Nessun comando operativo.
+
+## OSS-001 | Integrazione selettiva Aider
+
+Completato sul MSI. Sorgente Aider-AI/aider, commit
+5dc9490bb35f9729ef2c95d00a19ccd30c26339c, Apache-2.0.
+Estratta perfect_replace da aider/coders/editblock_coder.py,
+con attribuzione e licenza completa in docs/licenses/Aider-LICENSE.txt.
+Non installato Aider completo, nessuna dipendenza aggiuntiva.
+Il provider opt-in EditProvider si collega a DeveloperAgent.run
+tramite change_provider. Ricerca delle parole nei nomi e contenuti di
+file CSS esplicitamente autorizzati, massimo tre file selezionati.
+Non si usa ancora il repomap Tree-sitter di Aider.
+
+LocalCSSModel riusa il trasporto HTTP limitato a localhost di MAGI;
+Qwen3-4B-Q4_K_M.gguf via llama.cpp, porta 18957, context 8192,
+temperatura 0, massimo 1600 token, reasoning off.
+Nessun tool shell generato dal modello. I CSS vengono proposti
+in memoria e solo il DeveloperAgent li applica e lancia test fidati.
+Selettore semplice univoco, blocco originale risolto dal codice,
+sostituzione esatta Aider; rifiuto di path fuori scope, selettori
+ambigui o cambiati, risorse esterne comuni e CSS non supportato.
+Non e una sandbox per repository o codice non fidato.
+Test fidati e percorso autorizzato sono precondizioni.
+NEM-017 e MAGI invariati; provider non attivato per default.
+
+Collaudo locale su repository fittizi HTML/CSS con branch pixel-demo,
+nessun remote. Baseline DeveloperAIProvider (riscrittura integrale)
+con adattatore trasporto locale, stesso modello, budget e criteri.
+Quattro compiti (tre ripetuti durante sviluppo, uno aggiunto nel
+secondo ciclo), non campione indipendente di progetti.
+Prima iterazione 0/3 edit esatti; seconda 2/4, errore di corrispondenza
+delle stringhe generate. Terza: il modello restituisce selettore e
+blocco CSS, il provider ricava il SEARCH originale senza approssimazione.
+Risultati dei tentativi conservati in OSS-001-first.json e
+OSS-001-second.json. Non misurata la programmazione generale.
+
+| Indicatore | Baseline | Aider adattato |
+|---|---:|---:|
+| Compiti riusciti | 4/4 | 4/4 |
+| Tempo totale (s) | 18.17 | 6.10 |
+| Token totali | 3245 | 1958 |
+| Token output | 1268 | 395 |
+| File nel diff (somma) | 8 | 4 |
+| Test software | 298 | 307 |
+
+Screenshot prima/dopo verificati visivamente in
+%USERPROFILE%/AI/PixelOSS001-r3/before.png e after.png.
+Chrome headless, test semantico su tutti gli stili e HTML.
+Prenotazioni: #102a43, padding 8px 16px, raggio 12px.
+I test controllano anche le proprieta non richieste.
+Report finale OSS-001-results.json. Riproduzione con venv Pixel-Bot,
+PYTHONPATH=src, manual_tests/oss001.py --final in laboratorio nuovo
+(rinominare il precedente per conservarlo). Il server locale viene
+terminato a fine test. Aider da archiviare in Gia utilizzato dopo commit.
+Prossimo OSS-002: Playwright per screenshot e verifiche DOM/computed style
+su desktop/mobile, poi ampliare ricerca analizzando Tree-sitter.
+Nessun push, merge, pubblicazione o modifica dei dati reali.

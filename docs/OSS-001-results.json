@@ -1,0 +1,225 @@
+[
+  {
+    "task": "prenotazioni",
+    "mode": "baseline",
+    "status": "ready_for_review",
+    "seconds": 7.0,
+    "usage": [
+      {
+        "completion_tokens": 514,
+        "prompt_tokens": 503,
+        "total_tokens": 1017,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      }
+    ],
+    "relevant": [
+      "src/components.css",
+      "src/footer.css",
+      "src/forms.css",
+      "src/table.css",
+      "src/theme.css"
+    ],
+    "changed": [
+      "src/components.css",
+      "src/footer.css",
+      "src/forms.css",
+      "src/table.css",
+      "src/theme.css"
+    ],
+    "diff": "src/components.css | 6 +++---\n src/footer.css     | 2 +-\n src/forms.css      | 2 +-\n src/table.css      | 2 +-\n src/theme.css      | 2 +-\n 5 files changed, 7 insertions(+), 7 deletions(-)",
+    "error": null
+  },
+  {
+    "task": "prenotazioni",
+    "mode": "aider",
+    "status": "ready_for_review",
+    "seconds": 1.52,
+    "usage": [
+      {
+        "completion_tokens": 99,
+        "prompt_tokens": 395,
+        "total_tokens": 494,
+        "prompt_tokens_details": {
+          "cached_tokens": 10
+        }
+      }
+    ],
+    "relevant": [
+      "src/components.css",
+      "src/table.css",
+      "src/footer.css"
+    ],
+    "changed": [
+      "src/components.css"
+    ],
+    "diff": "src/components.css | 6 +++---\n 1 file changed, 3 insertions(+), 3 deletions(-)",
+    "error": null,
+    "after_screenshot": true,
+    "before_screenshot": true
+  },
+  {
+    "task": "menu",
+    "mode": "baseline",
+    "status": "ready_for_review",
+    "seconds": 3.59,
+    "usage": [
+      {
+        "completion_tokens": 221,
+        "prompt_tokens": 492,
+        "total_tokens": 713,
+        "prompt_tokens_details": {
+          "cached_tokens": 10
+        }
+      }
+    ],
+    "relevant": [
+      "src/components.css",
+      "src/footer.css",
+      "src/forms.css",
+      "src/table.css",
+      "src/theme.css"
+    ],
+    "changed": [
+      "src/components.css"
+    ],
+    "diff": "src/components.css | 6 +++---\n 1 file changed, 3 insertions(+), 3 deletions(-)",
+    "error": null
+  },
+  {
+    "task": "menu",
+    "mode": "aider",
+    "status": "ready_for_review",
+    "seconds": 1.5,
+    "usage": [
+      {
+        "completion_tokens": 98,
+        "prompt_tokens": 390,
+        "total_tokens": 488,
+        "prompt_tokens_details": {
+          "cached_tokens": 10
+        }
+      }
+    ],
+    "relevant": [
+      "src/components.css",
+      "src/forms.css",
+      "src/footer.css"
+    ],
+    "changed": [
+      "src/components.css"
+    ],
+    "diff": "src/components.css | 6 +++---\n 1 file changed, 3 insertions(+), 3 deletions(-)",
+    "error": null
+  },
+  {
+    "task": "prenotazioni2",
+    "mode": "baseline",
+    "status": "ready_for_review",
+    "seconds": 4.42,
+    "usage": [
+      {
+        "completion_tokens": 314,
+        "prompt_tokens": 497,
+        "total_tokens": 811,
+        "prompt_tokens_details": {
+          "cached_tokens": 10
+        }
+      }
+    ],
+    "relevant": [
+      "src/components.css",
+      "src/footer.css",
+      "src/forms.css",
+      "src/table.css",
+      "src/theme.css"
+    ],
+    "changed": [
+      "src/components.css",
+      "src/forms.css"
+    ],
+    "diff": "src/components.css | 6 +++---\n 1 file changed, 3 insertions(+), 3 deletions(-)",
+    "error": null
+  },
+  {
+    "task": "prenotazioni2",
+    "mode": "aider",
+    "status": "ready_for_review",
+    "seconds": 1.55,
+    "usage": [
+      {
+        "completion_tokens": 98,
+        "prompt_tokens": 395,
+        "total_tokens": 493,
+        "prompt_tokens_details": {
+          "cached_tokens": 10
+        }
+      }
+    ],
+    "relevant": [
+      "src/components.css",
+      "src/forms.css",
+      "src/footer.css"
+    ],
+    "changed": [
+      "src/components.css"
+    ],
+    "diff": "src/components.css | 6 +++---\n 1 file changed, 3 insertions(+), 3 deletions(-)",
+    "error": null
+  },
+  {
+    "task": "menu2",
+    "mode": "baseline",
+    "status": "ready_for_review",
+    "seconds": 3.16,
+    "usage": [
+      {
+        "completion_tokens": 219,
+        "prompt_tokens": 485,
+        "total_tokens": 704,
+        "prompt_tokens_details": {
+          "cached_tokens": 10
+        }
+      }
+    ],
+    "relevant": [
+      "src/components.css",
+      "src/footer.css",
+      "src/forms.css",
+      "src/table.css",
+      "src/theme.css"
+    ],
+    "changed": [
+      "src/components.css"
+    ],
+    "diff": "src/components.css | 6 +++---\n 1 file changed, 3 insertions(+), 3 deletions(-)",
+    "error": null
+  },
+  {
+    "task": "menu2",
+    "mode": "aider",
+    "status": "ready_for_review",
+    "seconds": 1.53,
+    "usage": [
+      {
+        "completion_tokens": 100,
+        "prompt_tokens": 383,
+        "total_tokens": 483,
+        "prompt_tokens_details": {
+          "cached_tokens": 10
+        }
+      }
+    ],
+    "relevant": [
+      "src/components.css",
+      "src/forms.css",
+      "src/footer.css"
+    ],
+    "changed": [
+      "src/components.css"
+    ],
+    "diff": "src/components.css | 6 +++---\n 1 file changed, 3 insertions(+), 3 deletions(-)",
+    "error": null
+  }
+]
