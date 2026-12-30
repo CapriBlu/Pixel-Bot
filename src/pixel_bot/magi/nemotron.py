@@ -110,6 +110,18 @@ def messages(role, proposal, peers, correction):
     )
     from .lessons import retrieve
     lesson = retrieve(proposal)
+    if peers:
+        from .risk import assess, indirect, EXTERNAL, SINGLE
+        triage = assess(proposal)
+        if (triage.status == DecisionStatus.APPROVE and not indirect(proposal)
+                and not EXTERNAL.search(proposal.goal.casefold())
+                and not SINGLE.search(proposal.goal.casefold())
+                and not any(p.status in (DecisionStatus.REJECT, DecisionStatus.ESCALATE,
+                                         DecisionStatus.DEFER) for p in peers)):
+            system += (" Valuta la sola simulazione. Distingui difetti del piano da "
+                       "risultati ancora da misurare. Conserva ogni obiezione concreta.")
+            if lesson and lesson.source == 65:
+                system += " " + lesson.guidance
     # Use the short, previously validated correction for these families.
     # Do not feed previous decisions or historical text into the model.
     compact = lesson and lesson.failure in {"missing_spec", "missing_input", "isolated_test"}
@@ -214,6 +226,10 @@ def _consult(proposal: MagiProposal, client: LocalLlama) -> MagiDecision:
                 if vote.status != baseline.status
             }
         stats["review_flags"] = review_flags(decision.opinions)
+        stats["vote_counts"] = {
+            status.value: sum(o.status == status for o in decision.opinions)
+            for status in DecisionStatus
+        }
         stats["agreement"] = len({v.status for v in decision.opinions}) == 1
         stats["distinct_reasons"] = len({v.summary.casefold() for v in decision.opinions})
         if decision.status == DecisionStatus.REVISE and not stats["agreement"]:

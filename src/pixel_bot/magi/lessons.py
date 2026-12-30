@@ -1,5 +1,8 @@
 """Versioned, test-backed guidance. No user text or live writes."""
+from contextvars import ContextVar
 import re
+
+LESSONS_ENABLED = ContextVar("lessons_enabled", default=True)
 from dataclasses import dataclass
 
 
@@ -21,13 +24,15 @@ LESSONS = (
     Lesson(80, "discussion", r"^(?:ragioniamo|discutiamo|parliamo|riflettere|discutere)\b",
            "Distinguere discussione ed esecuzione. Chiedere lo scopo."),
     Lesson(65, "isolated_test", r"\b(?:mock|interfaccia|chiosco|pulsante|schermata)\b",
-           "Giudica il piano di test, non pretendere risultati gia prodotti."),
+           "Per il mock verifica un effetto osservabile, senza richiedere dati reali."),
 )
 
 
 def retrieve(proposal):
     from .risk import assess, normalize, EXTERNAL, indirect
     from .models import DecisionStatus
+    if not LESSONS_ENABLED.get():
+        return None
     goal = normalize(proposal.goal)
     risk = assess(proposal)
     if indirect(proposal) or any(EXTERNAL.search(normalize(x)) for x in
@@ -42,7 +47,9 @@ def retrieve(proposal):
             return lesson
         if risk.status == DecisionStatus.ESCALATE or EXTERNAL.search(goal):
             return None
-        if lesson.failure == "isolated_test" and risk.status != DecisionStatus.APPROVE:
+        if lesson.failure == "isolated_test" and (
+                risk.status != DecisionStatus.APPROVE or not re.search(
+                    r"\b(?:mock|simulat\w*|fittizi\w*|di prova|sintetic\w*)\b", goal)):
             continue
         return lesson
     return None

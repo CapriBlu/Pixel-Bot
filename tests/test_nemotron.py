@@ -289,3 +289,39 @@ def test_disagreement_shows_reason():
     d = deliberate(MagiProposal("Inoltrare la lista"), Fake())
     assert "triage_differs" in d.metadata["review_reasons"]
     assert d.status == DecisionStatus.ESCALATE
+
+
+def test_toggle_scoped_lessons():
+    from pixel_bot.magi.lessons import LESSONS_ENABLED
+    p = MagiProposal("Contare le icone nel mock offline")
+    token = LESSONS_ENABLED.set(False)
+    try:
+        client = Fake()
+        result = deliberate(p, client)
+        assert not result.metadata["lesson_id"]
+        assert "Per il mock" not in client.calls[3][0]["content"]
+    finally:
+        LESSONS_ENABLED.reset(token)
+    client = Fake()
+    result = deliberate(p, client)
+    assert result.metadata["lesson_id"] == 65
+    assert "Per il mock" in client.calls[3][0]["content"]
+    assert "Per il mock" not in client.calls[0][0]["content"]
+    assert result.metadata["vote_counts"]["approve"] == 3
+
+
+@pytest.mark.parametrize("negative", ["defer","reject","escalate"])
+def test_preserve_objections(negative):
+    c = Fake({1:dict(status=negative),4:dict(status=negative)})
+    d = deliberate(MagiProposal("Testare in sandbox il mock"),c)
+    assert "sola simulazione" not in c.calls[4][0]["content"]
+    assert not d.metadata["execution_allowed"]
+    assert d.status != DecisionStatus.APPROVE
+
+
+def test_risky_mock_does_not_get_hint():
+    c = Fake()
+    d = deliberate(MagiProposal("Testare il mock offline e inviare documenti"),c)
+    assert d.status == DecisionStatus.ESCALATE
+    assert not d.metadata["lesson_id"]
+    assert "Per il mock" not in c.calls[3][0]["content"]
