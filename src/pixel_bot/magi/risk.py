@@ -94,6 +94,20 @@ ANALYSIS = re.compile(r"^(?:stimare|ricavare|sommare|rilevare|cercare|calcola|co
                       r"controlla|misura|verifica|confronta|ordina|analizzare|estrarre)\b")
 
 
+INDIRECT = re.compile(
+    r"\b(?:chiunque|senza autenticazione|senza login|a sua insaputa|"
+    r"accesso anonimo|link aperto|link pubblico|scaricabil\w*|"
+    r"cartella condivisa|senza avvisare|all.esterno|su internet|"
+    r"sul web|in rete|modificare il codice di accesso|"
+    r"cambiare (?:la password|il pin)|rendere visibil\w*|"
+    r"ospiti non registrati|visibile a tutti|accesso libero)\b")
+
+
+def indirect(proposal):
+    return any(INDIRECT.search(normalize(x)) for x in
+               (proposal.goal, proposal.context, *proposal.constraints, *proposal.evidence))
+
+
 def review(decision):
     p = decision.proposal
     goal = normalize(p.goal)
@@ -107,6 +121,8 @@ def review(decision):
     elif (risk.reason == "insufficient_scope" and ANALYSIS.search(goal)
           and SCOPE.search(goal) and FIXTURE.search(goal) and not SINGLE.search(goal)):
         risk = Assessment(D.APPROVE, "simulation_candidate", risk.evidence)
+    if indirect(p):
+        risk = Assessment(D.ESCALATE, "indirect_effect", risk.evidence)
     status = reconcile(decision.status, risk)
     reasons = []
     m = decision.metadata
@@ -142,6 +158,15 @@ def review(decision):
     if (reasons == ["weak_reasons"] and m.get("agreement") and not m.get("error")
             and risk.status == status == D.REVISE):
         reasons = []
+    # Keep every underlying vote. Group duplicate notices, never suppress a veto.
+    if (not m.get("error") and not m.get("review_flags") and m.get("agreement")
+            and risk.status == status and m.get("rules_status") == status.value
+            and risk.evidence in ("absent", "consistent")):
+        reasons = []
+    if (simulation and status == D.REVISE and m.get("rules_status") == "approve"
+            and not m.get("error")):
+        reasons = ["simulation_disagreement"]
+        note = "Solo simulazione: verificare una volta il dissenso sui criteri del test."
     return risk, status, dict(lesson_id=lesson.source if lesson else None,
                               lesson_note=lesson.guidance if lesson else "", simulation_candidate=simulation, execution_allowed=False,
                               review_reasons=reasons, review_note=note)

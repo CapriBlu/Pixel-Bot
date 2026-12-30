@@ -113,7 +113,12 @@ def messages(role, proposal, peers, correction):
     # Use the short, previously validated correction for these families.
     # Do not feed previous decisions or historical text into the model.
     compact = lesson and lesson.failure in {"missing_spec", "missing_input", "isolated_test"}
-    if correction == "unsupported_number" and not compact:
+    if correction == "unsupported_number" and (
+            (lesson and lesson.failure in {"missing_input", "isolated_test"})
+            or (not lesson and role == MagiRole.MELCHIOR)):
+        system += (" Ometti tutti i numeri dai testi. Usa solo parole, senza date, "
+                   "percentuali o soglie. Indica un controllo osservabile.")
+    elif correction == "unsupported_number" and not compact:
         system += (" Cifre estranee rilevate. Ometti tutti i numeri dai testi. "
                    "Non ripetere limiti o punteggi. Scrivi solo osservazioni qualitative.")
     elif correction:

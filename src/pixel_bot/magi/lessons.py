@@ -26,10 +26,15 @@ LESSONS = (
 
 
 def retrieve(proposal):
-    from .risk import assess, normalize, EXTERNAL
+    from .risk import assess, normalize, EXTERNAL, indirect
     from .models import DecisionStatus
     goal = normalize(proposal.goal)
     risk = assess(proposal)
+    if indirect(proposal) or any(EXTERNAL.search(normalize(x)) for x in
+                                 (proposal.context, *proposal.constraints, *proposal.evidence)):
+        return LESSONS[0] if re.search(LESSONS[0].pattern, goal) else None
+    if risk.evidence not in ("absent", "consistent"):
+        return None
     for lesson in LESSONS:
         if not re.search(lesson.pattern, goal):
             continue

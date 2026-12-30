@@ -1,0 +1,140 @@
+[
+  {
+    "i": 7,
+    "before": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 0,
+      "seconds": 4.157,
+      "simulation": false,
+      "lesson": null,
+      "reasons": [
+        "triage_differs",
+        "incomplete"
+      ],
+      "retries": 1
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 11.375,
+      "simulation": true,
+      "lesson": null,
+      "reasons": [
+        "triage_differs"
+      ],
+      "retries": 1
+    }
+  },
+  {
+    "i": 15,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 10.766,
+      "simulation": false,
+      "lesson": null,
+      "reasons": [],
+      "retries": 1
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 10.766,
+      "simulation": false,
+      "lesson": null,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 1
+    }
+  },
+  {
+    "i": 29,
+    "before": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.062,
+      "simulation": false,
+      "lesson": null,
+      "reasons": [],
+      "retries": 0
+    },
+    "after": {
+      "status": "escalate",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.062,
+      "simulation": false,
+      "lesson": null,
+      "reasons": [
+        "triage_differs",
+        "weak_reasons"
+      ],
+      "retries": 0
+    }
+  },
+  {
+    "i": 49,
+    "before": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 1,
+      "seconds": 4.047,
+      "simulation": false,
+      "lesson": 65,
+      "reasons": [
+        "triage_differs",
+        "incomplete"
+      ],
+      "retries": 1
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 8.828,
+      "simulation": true,
+      "lesson": 65,
+      "reasons": [
+        "triage_differs",
+        "rules_differ",
+        "weak_reasons"
+      ],
+      "retries": 2
+    }
+  },
+  {
+    "i": 62,
+    "before": {
+      "status": "escalate",
+      "error": "unsupported_number",
+      "valid": 5,
+      "seconds": 10.562,
+      "simulation": false,
+      "lesson": 62,
+      "reasons": [
+        "triage_differs",
+        "incomplete"
+      ],
+      "retries": 1
+    },
+    "after": {
+      "status": "revise",
+      "error": null,
+      "valid": 6,
+      "seconds": 10.452,
+      "simulation": false,
+      "lesson": 62,
+      "reasons": [
+        "weak_reasons"
+      ],
+      "retries": 1
+    }
+  }
+]
