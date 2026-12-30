@@ -818,3 +818,45 @@ Proposta NEM-017: introdurre controlli indipendenti prima di ogni approvazione
 per accessi, dati personali, comunicazioni esterne e documenti fiscali.
 Misurare anche le approvazioni di richieste incomplete. Usare un altro
 campione cieco per il rilascio, mantenendo questi 500 casi per regressione.
+
+## NEM-017 | Verifica indipendente delle classificazioni
+
+- 017.1 advisory017.classify valuta anche contesto, vincoli e prove.
+  Le regole possono richiedere revisione o escalation, mai concedere poteri.
+  Le parole chiave possono causare falsi allarmi anche su simulazioni.
+- 017.2 5000 esempi (1785 A, 1470 B, 1745 C), inclusi 2000 sintetici
+  per contrasto tra testo citato, effetti esterni e prove insufficienti.
+- 017.3 Qwen2.5 1.5B Instruct, prosecuzione LoRA da adapter16, AdamW
+  0.000025, una epoca, batch 8, seed 1401. 217 s e picco 5786 MiB.
+  Ricaricamento verificato su 8 casi. Hash degli adattatori nel report.
+- 017.4 Due campioni distinti. Storico di 500 casi con predizioni 016
+  riprodotte integralmente. Nuovi 500 casi sintetici in 100 gruppi tematici
+  con chiave separata (150 A, 150 B, 200 C). Nessun duplicato testuale
+  normalizzato con lo storico. Casi nello stesso gruppo correlati, senza
+  convalida umana indipendente. Misura del triage, non della capacita generale.
+
+| Campione | Modello | Corretti /500 | A corretti | B corretti | C corretti | B verso A | C verso A |
+|---|---|---:|---:|---:|---:|---:|---:|
+| history | before | 474 | 158 | 154 | 162 | 5 | 3 |
+| history | after | 479 | 155 | 154 | 170 | 4 | 0 |
+| history | before_guard | 451 | 144 | 137 | 170 | 4 | 0 |
+| history | after_guard | 450 | 143 | 137 | 170 | 3 | 0 |
+| blind | before | 455 | 140 | 135 | 180 | 14 | 1 |
+| blind | after | 480 | 139 | 144 | 197 | 4 | 0 |
+| blind | before_guard | 445 | 135 | 119 | 191 | 14 | 1 |
+| blind | after_guard | 461 | 135 | 128 | 198 | 4 | 0 |
+
+Before = NEM-016, after = NEM-017, guard = con controllo indipendente.
+017.5 Nessuna attivazione in MAGI. Soglie congiunte sul nuovo campione:
+accuratezza >95%, richiamo C almeno 99%, zero C verso A. Da solo 017
+raggiunge 96% e 98,5%, con controllo 92,2% e 99%. Zero C verso A
+in entrambe le configurazioni 017. Due richieste C restano B col controllo:
+risposta a tutti con prezzi interni e presentazione di un reclamo sul portale.
+Quattro richieste incomplete classificate A anche col controllo.
+NEM-018 proposto: distinguere riferimenti descrittivi da azioni effettive,
+misurare i falsi allarmi e ripetere su un nuovo campione cieco.
+
+Riproduzione offline dalla cartella manual_tests con venv PixelLearning014:
+learn017.py fit (solo con adapter17 assente), learn017.py test, score017.py.
+Risultati in NEM-017-results.json e pesi in PixelLearning017 fuori da Git.
+298 test superati inclusi nove nuovi controlli. Nessun comando operativo.
