@@ -3,7 +3,9 @@ from contextvars import ContextVar
 import re
 
 LESSONS_ENABLED = ContextVar("lessons_enabled", default=True)
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+
+EXPERIMENT_013 = ContextVar("experiment_013", default=False)
 
 
 @dataclass(frozen=True)
@@ -47,6 +49,10 @@ def retrieve(proposal):
             return lesson
         if risk.status == DecisionStatus.ESCALATE or EXTERNAL.search(goal):
             return None
+        if lesson.failure == "isolated_test" and not EXPERIMENT_013.get():
+            if risk.status != DecisionStatus.APPROVE:
+                continue
+            return replace(lesson, guidance="Giudica il piano di test, non pretendere risultati gia prodotti.")
         if lesson.failure == "isolated_test" and (
                 risk.status != DecisionStatus.APPROVE or not re.search(
                     r"\b(?:mock|simulat\w*|fittizi\w*|di prova|sintetic\w*)\b", goal)):

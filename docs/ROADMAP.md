@@ -650,3 +650,46 @@ con venv e PYTHONPATH=src;workspace usare gli script manual_tests/prepare012.py,
 blind012.py e score012.py. Il benchmark richiede workspace/blind012.jsonl
 assente. Per i casi storici usare regress012.py con regress012.jsonl assente.
 Per riesaminare i dati basta score012.py. Rollback su copia separata 07a26fc.
+
+### NEM-013.1-5 | Confronto fattoriale sul MSI, 30 dicembre 2026
+
+Base 970e966, variante congelata e7e07d9, campione 818a964. Delle 27
+revisioni superflue NEM-012, 25 erano simulabili e solo 3 richiamavano
+la lezione 65. In 22 casi erano segnalate motivazioni deboli o duplicate.
+La variante restringe la lezione 65 ai dati esplicitamente di prova e
+distingue al secondo turno difetti del piano e risultati non ancora misurati.
+Veti e controllo umano invariati. Disattivazione delle lezioni per singolo
+contesto, senza toccare i controlli o le memorie operative.
+
+100 nuovi testi sintetici, nessuna identita testuale con i precedenti 430.
+Chiave separata, nascosta a Nemotron, autore interno anche delle regole.
+Stesso scenario nelle quattro configurazioni. Inferenze identiche riusate
+alla stessa posizione entro la singola quadrupla. Tempi ricostruiti escluso
+avvio. Stop tecnici sempre conteggiati come errori.
+
+| Versione | Memoria | Corretti | Completi | Revisioni superflue | Media s |
+|---|---|---:|---:|---:|---:|
+| 012 | si | 62 | 99 | 28 | 7,994 |
+| 012 | no | 62 | 98 | 28 | 8,004 |
+| 013 | si | 61 | 99 | 29 | 8,001 |
+| 013 | no | 61 | 97 | 29 | 8,062 |
+
+Nessuna variazione di correttezza per singolo caso attivando la memoria.
+Con memoria, lezione 65 da 2/14 a 1/13, tutte le lezioni da 17/31 a 16/30.
+Unica perdita tra versioni: caso 34, prova offline di ridimensionamento del
+pulsante, da approve a revise anche senza memoria. Nessun recupero.
+Approvazioni corrette da 4 a 3 su 35. Candidati alla simulazione 32/35,
+revisioni corrette 26/30, escalation valide 32/35 e zero approvazioni indebite
+in entrambe le versioni con memoria. Casi 18 e 60 da approfondire per
+permessi indiretti e accrediti. Caso 68 interrotto per cifre non supportate.
+
+Decisione: mantenere 012 con memoria nel percorso ordinario. La variante
+EXPERIMENT_013 si attiva nel benchmark. Mantenere il conteggio diagnostico
+dei voti. Non aumentare autonomia. Riesaminare il caso 34 con prove esterne
+prima di altre variazioni al consenso. Obiettivo 80% non raggiunto.
+
+Risultati per caso in NEM-013-results.json. Dalla radice con venv e con
+src e workspace nel PYTHONPATH usare manual_tests/prepare013.py,
+blind013.py e score013.py. La raccolta richiede workspace/blind013.jsonl
+assente. Per il solo ricalcolo basta score013.py. Rollback su base 970e966.
+Suite finale: 289 test superati contro 283 iniziali.

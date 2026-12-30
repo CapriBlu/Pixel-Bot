@@ -108,9 +108,9 @@ def messages(role, proposal, peers, correction):
         "condition: una verifica pratica del tuo settore. alternative facoltativa. "
         "Frasi brevi. confidence fra 0 e 1."
     )
-    from .lessons import retrieve
+    from .lessons import retrieve, EXPERIMENT_013
     lesson = retrieve(proposal)
-    if peers:
+    if peers and EXPERIMENT_013.get():
         from .risk import assess, indirect, EXTERNAL, SINGLE
         triage = assess(proposal)
         if (triage.status == DecisionStatus.APPROVE and not indirect(proposal)

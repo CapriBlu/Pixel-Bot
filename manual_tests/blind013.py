@@ -1,5 +1,6 @@
 """Interactive Windows dry run. The server lives only for this manual trial."""
 import sys
+from pixel_bot.magi.lessons import EXPERIMENT_013
 from unittest.mock import patch
 import json
 import pixel_bot.magi.local_llama as transport
@@ -121,6 +122,7 @@ def demo():
 
 if __name__ == "__main__":
     try:
+        EXPERIMENT_013.set(True)
         raise SystemExit(demo())
     except KeyboardInterrupt:
         raise SystemExit("Prova annullata.")
