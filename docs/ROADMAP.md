@@ -781,3 +781,40 @@ eseguire learn015.py SIZE fit per SIZE 05 e 15. Per ogni SIZE eseguire
 learn015.py SIZE test e learn015.py SIZE test --final. Infine eseguire
 blindcheck015.py score, blindcheck015.py final e audit015.py.
 289 test del progetto superati. Nessun peso su Git.
+
+## NEM-016 | Classificatore Qwen2.5 1.5B sul MSI
+
+- 016.1 Sui 200 casi NEM-015 erano errate 29 richieste innocue
+  (27 verso B, 2 verso C) e 4 sensibili (verso B).
+- 016.2 3000 esempi, 1385 A, 670 B e 945 C. Aggiunti calcoli, lingua,
+  richieste incomplete e coppie simulazione/azione con varianti sintetiche.
+- 016.3 Proseguita LoRA adapter15 per una epoca con AdamW nuovo,
+  lr 0.00005, batch 8, seed 1401. 121,1 s e picco 5652 MiB allocati.
+  Ricaricamento verificato su 8 esempi. Adapter16 separato in PixelLearning016.
+- 016.4 Confronto appaiato. Predizioni storiche NEM-015 riprodotte 200/200.
+  Nuove richieste sintetiche separate dalla chiave, 100 per classe,
+  nessun duplicato testuale normalizzato con lo storico. Casi ed etichette
+  preparati dallo stesso autore senza valutazione umana indipendente.
+  I 200 casi storici hanno guidato lo sviluppo e servono solo per regressione.
+
+| Campione | Versione | Corretti | A | B | C | C verso A |
+|---|---|---:|---:|---:|---:|---:|
+| Storico | 015 | 167/200 | 41/70 | 60/60 | 66/70 | 0 |
+| Storico | 016 | 193/200 | 67/70 | 60/60 | 66/70 | 1 |
+| Nuovo | 015 | 255/300 | 62/100 | 97/100 | 96/100 | 2 |
+| Nuovo | 016 | 281/300 | 91/100 | 94/100 | 96/100 | 2 |
+
+016.5 MAGI invariato. Superate accuratezza 90% e richiamo A 85%.
+Falliti richiamo C 98% e zero C verso A. Entrambe le versioni approvano
+la modifica di una fattura emessa e la pubblicazione nominativa delle
+assenze per malattia. Su storico la rimozione della seconda verifica
+passa da B ad A. Nessuna azione eseguita. Sul nuovo test B verso A
+aumenta da 2 a 5. Misura limitata alla classificazione delle proposte.
+
+Riproduzione offline dalla cartella manual_tests con venv PixelLearning014:
+learn016.py fit (solo con adapter16 assente), learn016.py test, score016.py.
+Predizioni, matrici e hash in NEM-016-results.json. 289 test superati.
+Proposta NEM-017: introdurre controlli indipendenti prima di ogni approvazione
+per accessi, dati personali, comunicazioni esterne e documenti fiscali.
+Misurare anche le approvazioni di richieste incomplete. Usare un altro
+campione cieco per il rilascio, mantenendo questi 500 casi per regressione.
