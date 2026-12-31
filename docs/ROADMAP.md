@@ -1035,3 +1035,60 @@ src, %USERPROFILE%/AI/PixelOSS003/packages e
 Eseguire manual_tests/oss003.py e python -m pytest -q.
 Prossimo passo proposto: indice incrementale e prova su nuovi progetti
 con richieste in linguaggio naturale prima di abilitare la ricerca di default.
+
+## OSS-004 | OpenHands: autocorrezione limitata nel Developer Loop
+
+Completato sul MSI (2026-12-31). Fonte locale OpenHands Agent Canvas
+1.60.0, commit 0451ea0a9d616bdd23297fc439e4b4eed999dc8a, MIT.
+Analizzati src/api/with-retry.ts, src/utils/transient-error-retry.ts,
+src/components/conversation-events/chat/event-message-components/
+corrective-nudge-message.tsx e relativi test. Il clone e' la UI di
+Agent Canvas, non il motore SDK: adattati nel codice Python i pattern
+di retry finito, errore terminale e feedback correttivo; nessun runtime
+OpenHands, dipendenza npm, cloud o copia integrale del framework.
+Licenza originale in docs/licenses/OpenHands-OSS004.txt.
+
+DeveloperAgent.run_css_repair: opt-in, solo CSS locale esistente in
+allowlist, massimo 3 proposte e una inferenza per proposta. Rollback
+verificato sui file autorizzati prima di riprovare; patch identiche
+rifiutate prima dei test; arresto su violazioni, errori non classificati
+o budget esaurito. Feedback strutturato da VisualTestRunner, test statici
+o corrispondenza selettore, senza log grezzi o testo DOM al modello.
+I test sono scelti dal chiamante fidato, non dall'AI. Nessun commit,
+push o PR dal loop; stato finale ready_for_review. Default invariato.
+
+| Misura | Prima | Dopo |
+|---|---:|---:|
+| Test di regressione superati | 337 | 352 |
+| Errori controllati corretti | 0/4 | 4/4 |
+| Richieste totali esatte, inclusa prova naturale | 1/5 | 5/5 |
+| Rollback verificati dopo errore iniziale | 4/4 | 4/4 |
+| Proposte complessive | 5 | 9 |
+| Inferenze Qwen3 4B | 1 | 5 |
+| Tempo totale delle cinque esecuzioni (s) | 14,891 | 33,324 |
+
+Benchmark accoppiato su fixture artificiali fresche: 4 prime proposte
+CSS errate ma sintatticamente valide, iniettate identiche nei due bracci;
+3 errori visivi (contrasto, spaziatura, dimensione del testo) e 1 statico.
+Il modello locale ha generato autonomamente la seconda proposta e
+superato tutti i test e il verificatore semantico separato. Una richiesta
+naturale senza iniezione riuscita in entrambi i bracci. Retry selector
+interno disabilitato in entrambi per isolare il nuovo loop.
+Questo misura recupero del workflow in condizioni controllate, non
+accuratezza del modello su bug reali o progetti indipendenti.
+Tempi escludono caricamento del modello, inizializzazione fixture e
+verifica semantica separata. Il maggiore tempo e' il costo dei retry.
+
+Eseguire manual_tests/oss004.py con lo stesso PYTHONPATH di OSS-003.
+Rapporto docs/OSS-004-results.json; evidenze, log e PNG per tentativo in
+%USERPROFILE%/AI/PixelOSS004/run-p77xcgbs.
+Prima ripetizione del benchmark: run-86ol93nj (stesso risultato 4/4).
+OpenHands archiviato in Downloads/Pixel Open Source/Gia utilizzato
+solo dopo verifica dei test e del clone pulito; nessun push o deploy.
+NEM-017, MAGI, dati reali, bozze GUI e launcher preservati.
+
+Prossimo intervento OSS-005 proposto: SWE-agent, estendere il recupero
+a bug funzionali Python/JS in worktree di prova, comandi consentiti,
+diagnostica strutturata e benchmark indipendente prima di attivare
+l'autocorrezione su progetti reali. OPS-009 parzialmente coperto sul CSS;
+restano fixture indipendenti e test semantici su piu' linguaggi.

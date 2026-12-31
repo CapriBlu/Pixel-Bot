@@ -142,6 +142,12 @@ class DeveloperAgent:
             self._write_report(result, report_path)
             return result
 
+    def run_css_repair(self, task, provider, *, max_attempts=3, report_path=None):
+        """Explicit opt-in local repair; never commit or publish."""
+        from pixel_bot.developer.css_repair import run_css_repair
+        return run_css_repair(self, task, provider, max_attempts=max_attempts,
+                              report_path=report_path)
+
     @staticmethod
     def _pull_request_body(task: DevelopmentTask, plan: DevelopmentPlan, test_result) -> str:
         criteria = "\n".join(f"- {item}" for item in task.acceptance_criteria) or "- Non specificati"
