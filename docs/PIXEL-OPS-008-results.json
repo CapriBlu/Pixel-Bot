@@ -1,0 +1,869 @@
+{
+  "operation": "PIXEL-OPS-008",
+  "baseline_tests": 313,
+  "final_tests": 325,
+  "previous_visual_gate": {
+    "passed": true,
+    "seconds": 3.191,
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1366,
+        "height": 768,
+        "buttons": [
+          "Prenotazioni",
+          "Menu"
+        ],
+        "styles": {
+          "backgroundColor": "rgb(26, 35, 126)",
+          "color": "rgb(255, 255, 255)",
+          "paddingTop": "16px",
+          "paddingRight": "32px",
+          "paddingBottom": "16px",
+          "paddingLeft": "32px",
+          "borderTopLeftRadius": "4px",
+          "fontSize": "18px"
+        },
+        "boxes": {
+          "Prenotazioni": {
+            "x": 56,
+            "y": 146.875,
+            "width": 164.078125,
+            "height": 53
+          },
+          "Menu": {
+            "x": 224.46875,
+            "y": 152.875,
+            "width": 88.03125,
+            "height": 42
+          }
+        },
+        "failures": [],
+        "passed": true
+      },
+      {
+        "viewport": "tablet",
+        "width": 768,
+        "height": 1024,
+        "buttons": [
+          "Prenotazioni",
+          "Menu"
+        ],
+        "styles": {
+          "backgroundColor": "rgb(26, 35, 126)",
+          "color": "rgb(255, 255, 255)",
+          "paddingTop": "16px",
+          "paddingRight": "32px",
+          "paddingBottom": "16px",
+          "paddingLeft": "32px",
+          "borderTopLeftRadius": "4px",
+          "fontSize": "18px"
+        },
+        "boxes": {
+          "Prenotazioni": {
+            "x": 56,
+            "y": 146.875,
+            "width": 164.078125,
+            "height": 53
+          },
+          "Menu": {
+            "x": 224.46875,
+            "y": 152.875,
+            "width": 88.03125,
+            "height": 42
+          }
+        },
+        "failures": [],
+        "passed": true
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "height": 844,
+        "buttons": [
+          "Prenotazioni",
+          "Menu"
+        ],
+        "styles": {
+          "backgroundColor": "rgb(26, 35, 126)",
+          "color": "rgb(255, 255, 255)",
+          "paddingTop": "16px",
+          "paddingRight": "32px",
+          "paddingBottom": "16px",
+          "paddingLeft": "32px",
+          "borderTopLeftRadius": "4px",
+          "fontSize": "18px"
+        },
+        "boxes": {
+          "Prenotazioni": {
+            "x": 55.999996185302734,
+            "y": 146.87498474121094,
+            "width": 164.0781135559082,
+            "height": 53.00001525878906
+          },
+          "Menu": {
+            "x": 224.46875,
+            "y": 152.875,
+            "width": 88.03125,
+            "height": 41.99998474121094
+          }
+        },
+        "failures": [],
+        "passed": true
+      }
+    ]
+  },
+  "new_visual_gate": {
+    "historical_bad": {
+      "passed": false,
+      "seconds": 2.946,
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "width": 1366,
+          "height": 768,
+          "buttons": [
+            "Prenotazioni",
+            "Menu"
+          ],
+          "styles": {
+            "backgroundColor": "rgb(26, 35, 126)",
+            "color": "rgb(255, 255, 255)",
+            "paddingTop": "16px",
+            "paddingRight": "32px",
+            "paddingBottom": "16px",
+            "paddingLeft": "32px",
+            "borderTopLeftRadius": "4px",
+            "fontSize": "18px"
+          },
+          "boxes": {
+            "Prenotazioni": {
+              "x": 56,
+              "y": 146.875,
+              "width": 164.078125,
+              "height": 53
+            },
+            "Menu": {
+              "x": 224.46875,
+              "y": 152.875,
+              "width": 88.03125,
+              "height": 42
+            }
+          },
+          "layout_width": 1366,
+          "contrast": [
+            {
+              "index": 0,
+              "tag": "h1",
+              "ratio": 1.0,
+              "threshold": 3.0,
+              "passed": false
+            },
+            {
+              "index": 1,
+              "tag": "button",
+              "ratio": 13.244,
+              "threshold": 4.5,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "tag": "button",
+              "ratio": 4.84,
+              "threshold": 4.5,
+              "passed": true
+            }
+          ],
+          "failures": [
+            "contrast:h1:0"
+          ],
+          "passed": false
+        },
+        {
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "buttons": [
+            "Prenotazioni",
+            "Menu"
+          ],
+          "styles": {
+            "backgroundColor": "rgb(26, 35, 126)",
+            "color": "rgb(255, 255, 255)",
+            "paddingTop": "16px",
+            "paddingRight": "32px",
+            "paddingBottom": "16px",
+            "paddingLeft": "32px",
+            "borderTopLeftRadius": "4px",
+            "fontSize": "18px"
+          },
+          "boxes": {
+            "Prenotazioni": {
+              "x": 56,
+              "y": 146.875,
+              "width": 164.078125,
+              "height": 53
+            },
+            "Menu": {
+              "x": 224.46875,
+              "y": 152.875,
+              "width": 88.03125,
+              "height": 42
+            }
+          },
+          "layout_width": 768,
+          "contrast": [
+            {
+              "index": 0,
+              "tag": "h1",
+              "ratio": 1.0,
+              "threshold": 3.0,
+              "passed": false
+            },
+            {
+              "index": 1,
+              "tag": "button",
+              "ratio": 13.244,
+              "threshold": 4.5,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "tag": "button",
+              "ratio": 4.84,
+              "threshold": 4.5,
+              "passed": true
+            }
+          ],
+          "failures": [
+            "contrast:h1:0"
+          ],
+          "passed": false
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "buttons": [
+            "Prenotazioni",
+            "Menu"
+          ],
+          "styles": {
+            "backgroundColor": "rgb(26, 35, 126)",
+            "color": "rgb(255, 255, 255)",
+            "paddingTop": "16px",
+            "paddingRight": "32px",
+            "paddingBottom": "16px",
+            "paddingLeft": "32px",
+            "borderTopLeftRadius": "4px",
+            "fontSize": "18px"
+          },
+          "boxes": {
+            "Prenotazioni": {
+              "x": 55.999996185302734,
+              "y": 146.87498474121094,
+              "width": 164.0781135559082,
+              "height": 53.00001525878906
+            },
+            "Menu": {
+              "x": 224.46875,
+              "y": 152.875,
+              "width": 88.03125,
+              "height": 41.99998474121094
+            }
+          },
+          "layout_width": 980,
+          "contrast": [
+            {
+              "index": 0,
+              "tag": "h1",
+              "ratio": 1.0,
+              "threshold": 3.0,
+              "passed": false
+            },
+            {
+              "index": 1,
+              "tag": "button",
+              "ratio": 13.244,
+              "threshold": 4.5,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "tag": "button",
+              "ratio": 4.84,
+              "threshold": 4.5,
+              "passed": true
+            }
+          ],
+          "failures": [
+            "viewport_mismatch",
+            "contrast:h1:0"
+          ],
+          "passed": false
+        }
+      ]
+    },
+    "corrected": {
+      "passed": true,
+      "seconds": 2.926,
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "width": 1366,
+          "height": 768,
+          "buttons": [
+            "Prenotazioni",
+            "Menu"
+          ],
+          "styles": {
+            "backgroundColor": "rgb(26, 35, 126)",
+            "color": "rgb(255, 255, 255)",
+            "paddingTop": "16px",
+            "paddingRight": "32px",
+            "paddingBottom": "16px",
+            "paddingLeft": "32px",
+            "borderTopLeftRadius": "4px",
+            "fontSize": "18px"
+          },
+          "boxes": {
+            "Prenotazioni": {
+              "x": 56,
+              "y": 146.875,
+              "width": 164.078125,
+              "height": 53
+            },
+            "Menu": {
+              "x": 224.46875,
+              "y": 152.875,
+              "width": 88.03125,
+              "height": 42
+            }
+          },
+          "layout_width": 1366,
+          "contrast": [
+            {
+              "index": 0,
+              "tag": "h1",
+              "ratio": 14.423,
+              "threshold": 3.0,
+              "passed": true
+            },
+            {
+              "index": 1,
+              "tag": "button",
+              "ratio": 13.244,
+              "threshold": 4.5,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "tag": "button",
+              "ratio": 4.84,
+              "threshold": 4.5,
+              "passed": true
+            }
+          ],
+          "failures": [],
+          "passed": true
+        },
+        {
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "buttons": [
+            "Prenotazioni",
+            "Menu"
+          ],
+          "styles": {
+            "backgroundColor": "rgb(26, 35, 126)",
+            "color": "rgb(255, 255, 255)",
+            "paddingTop": "16px",
+            "paddingRight": "32px",
+            "paddingBottom": "16px",
+            "paddingLeft": "32px",
+            "borderTopLeftRadius": "4px",
+            "fontSize": "18px"
+          },
+          "boxes": {
+            "Prenotazioni": {
+              "x": 56,
+              "y": 146.875,
+              "width": 164.078125,
+              "height": 53
+            },
+            "Menu": {
+              "x": 224.46875,
+              "y": 152.875,
+              "width": 88.03125,
+              "height": 42
+            }
+          },
+          "layout_width": 768,
+          "contrast": [
+            {
+              "index": 0,
+              "tag": "h1",
+              "ratio": 14.423,
+              "threshold": 3.0,
+              "passed": true
+            },
+            {
+              "index": 1,
+              "tag": "button",
+              "ratio": 13.244,
+              "threshold": 4.5,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "tag": "button",
+              "ratio": 4.84,
+              "threshold": 4.5,
+              "passed": true
+            }
+          ],
+          "failures": [],
+          "passed": true
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "buttons": [
+            "Prenotazioni",
+            "Menu"
+          ],
+          "styles": {
+            "backgroundColor": "rgb(26, 35, 126)",
+            "color": "rgb(255, 255, 255)",
+            "paddingTop": "16px",
+            "paddingRight": "32px",
+            "paddingBottom": "16px",
+            "paddingLeft": "32px",
+            "borderTopLeftRadius": "4px",
+            "fontSize": "18px"
+          },
+          "boxes": {
+            "Prenotazioni": {
+              "x": 28,
+              "y": 166.875,
+              "width": 164.078125,
+              "height": 53
+            },
+            "Menu": {
+              "x": 196.46875,
+              "y": 172.875,
+              "width": 88.03125,
+              "height": 42
+            }
+          },
+          "layout_width": 390,
+          "contrast": [
+            {
+              "index": 0,
+              "tag": "h1",
+              "ratio": 14.423,
+              "threshold": 3.0,
+              "passed": true
+            },
+            {
+              "index": 1,
+              "tag": "button",
+              "ratio": 13.244,
+              "threshold": 4.5,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "tag": "button",
+              "ratio": 4.84,
+              "threshold": 4.5,
+              "passed": true
+            }
+          ],
+          "failures": [],
+          "passed": true
+        }
+      ]
+    },
+    "rollback_status": "tests_failed_rolled_back",
+    "rollback_content_restored": true,
+    "rollback_visual": {
+      "passed": false,
+      "seconds": 3.001,
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "width": 1366,
+          "height": 768,
+          "buttons": [
+            "Prenotazioni",
+            "Menu"
+          ],
+          "styles": {
+            "backgroundColor": "rgb(26, 35, 126)",
+            "color": "rgb(255, 255, 255)",
+            "paddingTop": "16px",
+            "paddingRight": "32px",
+            "paddingBottom": "16px",
+            "paddingLeft": "32px",
+            "borderTopLeftRadius": "4px",
+            "fontSize": "18px"
+          },
+          "boxes": {
+            "Prenotazioni": {
+              "x": 56,
+              "y": 146.875,
+              "width": 164.078125,
+              "height": 53
+            },
+            "Menu": {
+              "x": 224.46875,
+              "y": 152.875,
+              "width": 88.03125,
+              "height": 42
+            }
+          },
+          "layout_width": 1366,
+          "contrast": [
+            {
+              "index": 0,
+              "tag": "h1",
+              "ratio": 1.0,
+              "threshold": 3.0,
+              "passed": false
+            },
+            {
+              "index": 1,
+              "tag": "button",
+              "ratio": 13.244,
+              "threshold": 4.5,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "tag": "button",
+              "ratio": 4.84,
+              "threshold": 4.5,
+              "passed": true
+            }
+          ],
+          "failures": [
+            "contrast:h1:0"
+          ],
+          "passed": false
+        },
+        {
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "buttons": [
+            "Prenotazioni",
+            "Menu"
+          ],
+          "styles": {
+            "backgroundColor": "rgb(26, 35, 126)",
+            "color": "rgb(255, 255, 255)",
+            "paddingTop": "16px",
+            "paddingRight": "32px",
+            "paddingBottom": "16px",
+            "paddingLeft": "32px",
+            "borderTopLeftRadius": "4px",
+            "fontSize": "18px"
+          },
+          "boxes": {
+            "Prenotazioni": {
+              "x": 56,
+              "y": 146.875,
+              "width": 164.078125,
+              "height": 53
+            },
+            "Menu": {
+              "x": 224.46875,
+              "y": 152.875,
+              "width": 88.03125,
+              "height": 42
+            }
+          },
+          "layout_width": 768,
+          "contrast": [
+            {
+              "index": 0,
+              "tag": "h1",
+              "ratio": 1.0,
+              "threshold": 3.0,
+              "passed": false
+            },
+            {
+              "index": 1,
+              "tag": "button",
+              "ratio": 13.244,
+              "threshold": 4.5,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "tag": "button",
+              "ratio": 4.84,
+              "threshold": 4.5,
+              "passed": true
+            }
+          ],
+          "failures": [
+            "contrast:h1:0"
+          ],
+          "passed": false
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "buttons": [
+            "Prenotazioni",
+            "Menu"
+          ],
+          "styles": {
+            "backgroundColor": "rgb(26, 35, 126)",
+            "color": "rgb(255, 255, 255)",
+            "paddingTop": "16px",
+            "paddingRight": "32px",
+            "paddingBottom": "16px",
+            "paddingLeft": "32px",
+            "borderTopLeftRadius": "4px",
+            "fontSize": "18px"
+          },
+          "boxes": {
+            "Prenotazioni": {
+              "x": 28,
+              "y": 166.875,
+              "width": 164.078125,
+              "height": 53
+            },
+            "Menu": {
+              "x": 196.46875,
+              "y": 172.875,
+              "width": 88.03125,
+              "height": 42
+            }
+          },
+          "layout_width": 390,
+          "contrast": [
+            {
+              "index": 0,
+              "tag": "h1",
+              "ratio": 1.0,
+              "threshold": 3.0,
+              "passed": false
+            },
+            {
+              "index": 1,
+              "tag": "button",
+              "ratio": 13.244,
+              "threshold": 4.5,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "tag": "button",
+              "ratio": 4.84,
+              "threshold": 4.5,
+              "passed": true
+            }
+          ],
+          "failures": [
+            "contrast:h1:0"
+          ],
+          "passed": false
+        }
+      ]
+    },
+    "accepted_status": "ready_for_review",
+    "accepted_visual": {
+      "passed": true,
+      "seconds": 3.118,
+      "viewports": [
+        {
+          "viewport": "desktop",
+          "width": 1366,
+          "height": 768,
+          "buttons": [
+            "Prenotazioni",
+            "Menu"
+          ],
+          "styles": {
+            "backgroundColor": "rgb(26, 35, 126)",
+            "color": "rgb(255, 255, 255)",
+            "paddingTop": "16px",
+            "paddingRight": "32px",
+            "paddingBottom": "16px",
+            "paddingLeft": "32px",
+            "borderTopLeftRadius": "4px",
+            "fontSize": "18px"
+          },
+          "boxes": {
+            "Prenotazioni": {
+              "x": 56,
+              "y": 146.875,
+              "width": 164.078125,
+              "height": 53
+            },
+            "Menu": {
+              "x": 224.46875,
+              "y": 152.875,
+              "width": 88.03125,
+              "height": 42
+            }
+          },
+          "layout_width": 1366,
+          "contrast": [
+            {
+              "index": 0,
+              "tag": "h1",
+              "ratio": 14.642,
+              "threshold": 3.0,
+              "passed": true
+            },
+            {
+              "index": 1,
+              "tag": "button",
+              "ratio": 13.244,
+              "threshold": 4.5,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "tag": "button",
+              "ratio": 4.84,
+              "threshold": 4.5,
+              "passed": true
+            }
+          ],
+          "failures": [],
+          "passed": true
+        },
+        {
+          "viewport": "tablet",
+          "width": 768,
+          "height": 1024,
+          "buttons": [
+            "Prenotazioni",
+            "Menu"
+          ],
+          "styles": {
+            "backgroundColor": "rgb(26, 35, 126)",
+            "color": "rgb(255, 255, 255)",
+            "paddingTop": "16px",
+            "paddingRight": "32px",
+            "paddingBottom": "16px",
+            "paddingLeft": "32px",
+            "borderTopLeftRadius": "4px",
+            "fontSize": "18px"
+          },
+          "boxes": {
+            "Prenotazioni": {
+              "x": 56,
+              "y": 146.875,
+              "width": 164.078125,
+              "height": 53
+            },
+            "Menu": {
+              "x": 224.46875,
+              "y": 152.875,
+              "width": 88.03125,
+              "height": 42
+            }
+          },
+          "layout_width": 768,
+          "contrast": [
+            {
+              "index": 0,
+              "tag": "h1",
+              "ratio": 14.642,
+              "threshold": 3.0,
+              "passed": true
+            },
+            {
+              "index": 1,
+              "tag": "button",
+              "ratio": 13.244,
+              "threshold": 4.5,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "tag": "button",
+              "ratio": 4.84,
+              "threshold": 4.5,
+              "passed": true
+            }
+          ],
+          "failures": [],
+          "passed": true
+        },
+        {
+          "viewport": "mobile",
+          "width": 390,
+          "height": 844,
+          "buttons": [
+            "Prenotazioni",
+            "Menu"
+          ],
+          "styles": {
+            "backgroundColor": "rgb(26, 35, 126)",
+            "color": "rgb(255, 255, 255)",
+            "paddingTop": "16px",
+            "paddingRight": "32px",
+            "paddingBottom": "16px",
+            "paddingLeft": "32px",
+            "borderTopLeftRadius": "4px",
+            "fontSize": "18px"
+          },
+          "boxes": {
+            "Prenotazioni": {
+              "x": 28,
+              "y": 166.875,
+              "width": 164.078125,
+              "height": 53
+            },
+            "Menu": {
+              "x": 196.46875,
+              "y": 172.875,
+              "width": 88.03125,
+              "height": 42
+            }
+          },
+          "layout_width": 390,
+          "contrast": [
+            {
+              "index": 0,
+              "tag": "h1",
+              "ratio": 14.642,
+              "threshold": 3.0,
+              "passed": true
+            },
+            {
+              "index": 1,
+              "tag": "button",
+              "ratio": 13.244,
+              "threshold": 4.5,
+              "passed": true
+            },
+            {
+              "index": 2,
+              "tag": "button",
+              "ratio": 4.84,
+              "threshold": 4.5,
+              "passed": true
+            }
+          ],
+          "failures": [],
+          "passed": true
+        }
+      ]
+    }
+  },
+  "manual_test_fixture": "OPS-006 synthetic local demo; not production",
+  "playwright": "1.51.0",
+  "screenshots": 12
+}

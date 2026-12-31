@@ -947,3 +947,54 @@ Recovery: local Git branch fix/pixel-cumulative-007b, parent c2485dd.
 Reviewable local commit limited to CSS provider, self-repair diagnostic
 modules, tests and roadmap. Preexisting GUI, launcher and visual_review.py
 drafts remain outside commit. No push, merge, model deployment or real data.
+
+## PIXEL-OPS-008 | Visual Quality Gate (2026-12-31)
+
+Micro intervention, priority reliability: OPS-006 passed structure checks
+but an inherited white heading disappeared against a white panel. The
+previous Playwright draft accepted 3/3 viewports (3.191 s).
+
+- Consolidated the existing opt-in visual_review.py with a separate
+  visual_contrast.py. Actual computed DOM text foreground, inherited
+  ancestor backgrounds and alpha compositing; simple sRGB contrast
+  ratio 4.5:1 normal text / 3:1 large text. Unknown/complex paint
+  or scan-budget exhaustion fails closed, not a pass.
+- Check actual CSS viewport width, required visible text, buttons,
+  overlap hit test, horizontal overflow, optional expected styles
+  and navigation. Only explicitly listed trusted local fixture
+  assets, no real sessions. Browser failure becomes a failed test.
+- VisualTestRunner is opt-in via DeveloperAgent.test_runner.
+  Static failure short-circuits. If browser regression fails,
+  DeveloperAgent restores previous file content. No autonomy increase.
+- Reuse existing Playwright 1.51.0 venv in AI/PixelOSS002; no new
+  packages in primary Pixel environment. No MAGI/NEM-017 changes.
+
+Measured in Chrome, synthetic OPS-006 fixture, same candidate:
+| Check | Before | After |
+|---|---:|---:|
+| Regression tests | 313 | 325 |
+| Historical bad viewports incorrectly approved | 3/3 | 0/3 |
+| Heading contrast (bad/corrected) | 1:1 | 14.423:1 |
+| Mobile CSS viewport width (target 390) | 980 | 390 |
+| Corrected fixture accepted | not tested | 3/3 |
+| Rollback with real browser failure | not tested | passed |
+| Corrected visual review duration | not comparable | 2.926 s |
+
+Historical candidate untouched. A controlled manual fixture correction
+set panel foreground and mobile viewport/spacing; this is not an
+autonomous model redesign. Real DeveloperAgent + TestRunner + Playwright
+rejected a negative patch and restored original CSS; accepted a readable
+patch as ready_for_review. Twelve screenshots. Main suite 325 passed in
+10.68 s, 12 new tests, all passed. Report PIXEL-OPS-008-results.json.
+
+Reproduce with existing AI/PixelOSS002/venv Python, PYTHONPATH=src,
+manual_tests/ops008_visual_gate.py --fixture <OPS-006 fixture path>
+--output <fresh lab directory>. Evidence at Downloads/Pixel Operations/
+PIXEL-OPS-008-20261231-015727/SUMMARY.json. This covers simple HTML/CSS
+visible DOM text, not full accessibility, image/gradient contrast,
+pseudo-elements, canvas or form placeholder coverage. Visual quality
+still requires human review. Next OPS-009: model feedback loop from
+visual reasons, bounded retry, independent fixtures and semantic tests.
+
+Rollback via branch parent fd032ff. Local Git only, GUI/launcher drafts
+preserved; no push, merge, publishing or access to real data.
