@@ -20,6 +20,8 @@ class RepositoryAnalyzer:
         "build",
     )
 
+    structural: bool = False
+
     def analyze(self) -> RepositorySnapshot:
         root = self.root.resolve()
         if not root.is_dir():
@@ -56,6 +58,9 @@ class RepositoryAnalyzer:
             if score:
                 scored.append((score, file_path))
         scored.sort(key=lambda item: (-item[0], item[1]))
+        if self.structural and scored:
+            from .structure import prioritize
+            return prioritize(self.root, snapshot.files, objective, [p for _,p in scored])[:limit]
         selected = [path for _, path in scored[:limit]]
         if selected:
             return selected

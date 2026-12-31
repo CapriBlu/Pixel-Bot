@@ -998,3 +998,40 @@ visual reasons, bounded retry, independent fixtures and semantic tests.
 
 Rollback via branch parent fd032ff. Local Git only, GUI/launcher drafts
 preserved; no push, merge, publishing or access to real data.
+
+## OSS-003 | Tree-sitter nel Developer Loop
+
+Playwright archiviato dopo verifica del report OPS-008 e del rollback.
+Tree-sitter MIT 0386ef2470de37f3221acaa96e845f1d695c791e archiviato
+dopo i test. Entrambi in Downloads/Pixel Open Source/Gia utilizzato.
+Usati i pacchetti Python in requirements-oss003.txt, senza compilare i cloni.
+RepositoryAnalyzer e EditProvider accettano structural=True. Default invariato.
+Indice in lettura su src per JS, JSX, TS, TSX e CSS, massimo 256 KB/file
+e 4 MB complessivi. Edit solo CSS, selettori semplici univoci di primo
+livello con controllo sintattico prima e dopo e sostituzione esatta Aider.
+
+| Misura sul MSI | Prima | Dopo |
+|---|---:|---:|
+| Test superati | 325 | 337 |
+| Primo file corretto | 12/24 | 24/24 |
+| Entro i primi tre | 12/24 | 24/24 |
+| Tempo mediano ms/ricerca su cinque serie | 0,012 | 15,361 |
+
+Benchmark sintetico con simboli espliciti in 24 file. Confronto con
+RepositoryAnalyzer per nome file. Il tempo include lettura e parsing
+ripetuti, esclude acquisizione snapshot e inferenza. Il primo ciclo
+(OSS-003-pilot.json) ha trovato 21/24. Tre nomi CSS iniziavano con
+punto e venivano esclusi dal parsing. Ora nomi esatti hanno precedenza
+senza leggere i file nascosti. Ripetizione sugli stessi esempi dopo
+correzione, nessuna stima di accuratezza su progetti indipendenti.
+
+Prova finale OSS-003-results.json. Qwen3 4B, Aider e Playwright su
+demo locale Prenotazioni. Un solo CSS modificato, tre dichiarazioni.
+Controllo statico e visivo prima/dopo su tre viewport, pronto per revisione.
+Sei PNG in %USERPROFILE%/AI/PixelOSS003/run-cbs_iwms.
+Riprodurre con Python della venv Pixel-Bot e PYTHONPATH comprendente
+src, %USERPROFILE%/AI/PixelOSS003/packages e
+%USERPROFILE%/AI/PixelOSS002/venv/Lib/site-packages.
+Eseguire manual_tests/oss003.py e python -m pytest -q.
+Prossimo passo proposto: indice incrementale e prova su nuovi progetti
+con richieste in linguaggio naturale prima di abilitare la ricerca di default.
