@@ -12,15 +12,20 @@ if((Get-Content "$lab\install-status.txt") -notmatch 'install exit=0 '){throw 'I
 & $py -m pip check
 if($LASTEXITCODE){throw 'Dependencies inconsistent'}
 New-Item -ItemType File -Path "$lab\.pixel-mem001-synthetic" -Force | Out-Null
-$env:TELEMETRY_DISABLED='true'
-$env:HF_HOME="$lab\models"
-$env:FASTEMBED_CACHE_PATH="$lab\models"
-# Model-only prefetch: no user inputs. Network is needed for downloads.
-& $py -c "from fastembed import TextEmbedding; import os; m=TextEmbedding('sentence-transformers/all-MiniLM-L6-v2',cache_dir=os.environ['FASTEMBED_CACHE_PATH']); print(len(next(m.embed(['synthetic warmup']))))"
-if($LASTEXITCODE){throw 'Embedding prefetch failed'}
+# Prefetch only public static model artifacts, no mission or customer data.
+& $py -c "import sys, os; from pathlib import Path; sys.path.insert(0,r'C:\Dev\Pixel-Bot-MEM001\src'); from pixel_bot.memory.cognee_pilot import configure; configure(Path(r'C:\Users\User\AI\PixelMEM001')); os.environ.pop('HF_HUB_OFFLINE',None); os.environ.pop('TRANSFORMERS_OFFLINE',None); from fastembed import TextEmbedding; m=TextEmbedding('sentence-transformers/all-MiniLM-L6-v2',cache_dir=os.environ['FASTEMBED_CACHE_PATH']); assert len(next(m.embed(['synthetic warmup'])))==384; import tiktoken; tiktoken.get_encoding('cl100k_base'); tiktoken.get_encoding('o200k_base')"
+if($LASTEXITCODE){throw 'Prefetch failed'}
+if(Test-Path "$lab\system"){throw 'Existing synthetic store; archive explicitly before new run'}
 if(Get-NetTCPConnection -LocalPort 18957 -State Listen -ErrorAction SilentlyContinue){throw 'Pilot port occupied'}
 if(Get-Process llama-server -ErrorAction SilentlyContinue){throw 'Another model process active; do not interfere'}
-$p=Start-Process -FilePath $serverPath -ArgumentList @('--host','127.0.0.1','--port','18957','--model',$model,'--alias','pixel-nemotron','--ctx-size','4096','--n-gpu-layers','0','--threads','4','--parallel','1','--no-webui') -PassThru -WindowStyle Hidden -RedirectStandardOutput "$lab\llama-out.log" -RedirectStandardError "$lab\llama-err.log"
+$p=Start-Process -FilePath $serverPath -ArgumentList @('--host','127.0.0.1','--port','18957','--model',$model,'--alias','pixel-nemotron','--ctx-size','4096','--n-gpu-layers','0','--threads','4','--parallel','1','--no-webui','--api-key','local-placeholder') -PassThru -WindowStyle Hidden -RedirectStandardOutput "$lab\llama-out.log" -RedirectStandardError "$lab\llama-err.log"
+function Run-Phase($label,$mode,$timeoutMs){
+    $q=Start-Process -FilePath $py -ArgumentList @($pilot,$mode,$lab) -PassThru -WindowStyle Hidden -RedirectStandardOutput "$lab\$label-out.log" -RedirectStandardError "$lab\$label-err.log"
+    $null=$q.Handle
+    if(!$q.WaitForExit($timeoutMs)){Stop-Process -Id $q.Id -Force; throw "$label timed out"}
+    "$label exit=$($q.ExitCode)" | Add-Content "$lab\pilot-status.txt"
+    if($q.ExitCode -ne 0){throw "$label failed"}
+}
 try {
   $ready=$false
   for($i=0;$i -lt 90;$i++){
@@ -29,13 +34,16 @@ try {
     Start-Sleep -Seconds 2
   }
   if(!$ready){throw 'Local model not ready'}
-  foreach($mode in @('write','read')){
-    $q=Start-Process -FilePath $py -ArgumentList @($pilot,$mode,$lab) -PassThru -WindowStyle Hidden -RedirectStandardOutput "$lab\$mode-out.log" -RedirectStandardError "$lab\$mode-err.log"
-    if(!$q.WaitForExit(360000)){Stop-Process -Id $q.Id -Force; throw "$mode timed out"}
-    "$mode exit=$($q.ExitCode)" | Add-Content "$lab\pilot-status.txt"
-    if($q.ExitCode -ne 0){throw "$mode failed"}
-  }
-  "SDK smoke complete" | Add-Content "$lab\pilot-status.txt"
+  "local model ready PID $($p.Id)" | Set-Content "$lab\pilot-status.txt"
+  Run-Phase 'write' 'write' 480000
 } finally {
-  if(!$p.HasExited){Stop-Process -Id $p.Id -Force}
+  if(!$p.HasExited){
+    $p.Refresh()
+    "model peak bytes=$($p.PeakWorkingSet64)" | Add-Content "$lab\pilot-status.txt"
+    Stop-Process -Id $p.Id -Force
+    $p.WaitForExit()
+  }
 }
+Run-Phase 'read' 'read' 240000
+Run-Phase 'read2' 'read' 240000
+'SDK persistence complete with model stopped' | Add-Content "$lab\pilot-status.txt"

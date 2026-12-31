@@ -36,3 +36,36 @@ https://github.com/topoteretes/cognee/tree/v1.6.21
 https://github.com/advisories/GHSA-49f7-whx5-4256
 https://docs.cognee.ai/setup-configuration/security
 https://docs.cognee.ai/how-to-guides/cognee-sdk/deployment/deployment-options
+
+
+## Runtime validation, 2026-12-31
+- Cognee 1.6.21 installed: 469.325 seconds; 1,695,551,106 bytes SDK.
+- pip check: no broken requirements; pinned snapshot 173 packages.
+- pip-audit: 173 audited, 1 vulnerability in Pillow 13.0.0
+  (CVE-2026-137940; no fixed PyPI release available at check).
+  Text-only synthetic pilot allowed; no production activation or image input.
+  Source: https://github.com/advisories/GHSA-rr9w-vmjp-9cg9
+- FastEmbed MiniLM-L6-v2 produced 384 dimensions. Download/prewarm 77.402 s;
+  cache 91,104,211 bytes. TikToken cl100k/o200k vocabulary prefetch 7.345 s.
+- Inherited environment now allowlisted, pilot profile and temp isolated;
+  Python audit hook blocks external TCP/UDP/DNS; the exact Windows stdlib
+  socketpair fallback is allowed only for its private loopback listener.
+  Actual subprocess test verifies 3 outbound operations denied and private
+  socketpair still works. This is not a native-code/OS sandbox.
+- Full regression suite 367/367 (8.23 s) before socketpair adjustment;
+  targeted tests after adjustment: 15/15.
+- Attempt 1 stopped at relational migration due to Windows private socketpair.
+  Attempt 2 stopped at tokenizer download due to offline guard. Both retained
+  under lab attempt1 and attempt2; no data from real projects.
+- Internal model server bound only to 127.0.0.1:18957 (CPU, 4 threads),
+  UI disabled. Synthetic-only write/read retry is running; live performance
+  and persistence must be recorded before claiming completion.
+
+## Handover validation (2026-12-31)
+Local Nemotron generated a review plan at 81.96 tokens/s. Human/Commander review identified missing OS reboot verification and incorrect attribution of Pixel regression tests to Cognee.
+Third independent read with model stopped: exit 0, checks true/true, queries 3.987s and 0.126s, total 6.693s, peak RSS 617295872 bytes.
+Pilot persistence across processes verified. Full OS reboot, native network isolation and Pillow CVE remediation remain open. No production activation.
+
+2026-12-31: OS reboot 03:13:38; read-only manual recovery exit=0, checks true/true, total 13.581 s, peak RSS 617041920 bytes. Automatic PS1 launch blocked or failed under Restricted policy; no policy change. One-time shortcut retired after successful manual test. Production activation remains blocked by dependency audit.
+
+2026-12-31 final re-audit: 355 passed, 1 skipped, 10.42 s, exit 0. Earlier 367-test result used a different test environment/collection; counts not directly comparable. Dependency re-audit exit 1: Pillow 13.0.0 CVE-2026-137940, no fix listed. Pilot only; production gate remains closed pending remediation and native isolation.

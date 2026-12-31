@@ -1108,3 +1108,12 @@ Runtime persistence, resource benchmark, dependency audit and OS-level network
 isolation are pending. Do not mark complete or enable on real projects until
 all gates pass and human review is recorded. Next: finish live SDK validation
 before MEM-002 (validated mission memory).
+
+## Handover validation (2026-12-31)
+Local Nemotron generated a review plan at 81.96 tokens/s. Human/Commander review identified missing OS reboot verification and incorrect attribution of Pixel regression tests to Cognee.
+Third independent read with model stopped: exit 0, checks true/true, queries 3.987s and 0.126s, total 6.693s, peak RSS 617295872 bytes.
+Pilot persistence across processes verified. Full OS reboot, native network isolation and Pillow CVE remediation remain open. No production activation.
+
+2026-12-31: OS reboot 03:13:38; read-only manual recovery exit=0, checks true/true, total 13.581 s, peak RSS 617041920 bytes. Automatic PS1 launch blocked or failed under Restricted policy; no policy change. One-time shortcut retired after successful manual test. Production activation remains blocked by dependency audit.
+
+2026-12-31 final re-audit: 355 passed, 1 skipped, 10.42 s, exit 0. Earlier 367-test result used a different test environment/collection; counts not directly comparable. Dependency re-audit exit 1: Pillow 13.0.0 CVE-2026-137940, no fix listed. Pilot only; production gate remains closed pending remediation and native isolation.
