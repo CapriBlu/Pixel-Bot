@@ -917,3 +917,33 @@ terminato a fine test. Aider da archiviare in Gia utilizzato dopo commit.
 Prossimo OSS-002: Playwright per screenshot e verifiche DOM/computed style
 su desktop/mobile, poi ampliare ricerca analizzando Tree-sitter.
 Nessun push, merge, pubblicazione o modifica dei dati reali.
+
+## PIXEL-OPS-007B / OPS-006 | Local cumulative fix (2026-12-31)
+
+Micro interventions: exact selector inventory and one bounded retry on
+selector mismatch; self-repair evidence now names each check and reflects the
+actual current launcher. Existing scope and CSS guards remain in place.
+No MAGI permission change, no NEM-017 change, no dependency installation.
+
+Baseline: 307 tests passed (9.81 s); final: 313 passed (9.60 s).
+Local GUI constructor/update/destroy smoke test passed.
+Self-repair evidence: import, isolated rollback exit, rollback markers and
+original SHA-256 all passed (4/4). Production launcher untouched in this
+cycle; already modified in working tree when the cycle began.
+No automatic application allowed; MAGI review and production rollback
+remain pending.
+
+OPS-006 same trusted demo mission in fresh local Git fixture:
+- Before: failed selector validation, 0 files, 8.28 s, 1055 tokens.
+- After: ready_for_review, 3 CSS files, 6 changed selector blocks,
+  7.34 s, 1036 tokens. Both screenshots generated.
+- Structural fixture verification passed; not an independent benchmark.
+- Visual limitation: white inherited heading text on white panel and
+  inconsistent palette; the result is NOT approved for visual release.
+  Add computed contrast and visual acceptance checks next.
+- Evidence: Downloads/Pixel Operations/PIXEL-OPS-006-cumulative-20261231-015300/REPORT.json.
+
+Recovery: local Git branch fix/pixel-cumulative-007b, parent c2485dd.
+Reviewable local commit limited to CSS provider, self-repair diagnostic
+modules, tests and roadmap. Preexisting GUI, launcher and visual_review.py
+drafts remain outside commit. No push, merge, model deployment or real data.
