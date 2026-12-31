@@ -1092,3 +1092,19 @@ a bug funzionali Python/JS in worktree di prova, comandi consentiti,
 diagnostica strutturata e benchmark indipendente prima di attivare
 l'autocorrezione su progetti reali. OPS-009 parzialmente coperto sul CSS;
 restano fixture indipendenti e test semantici su piu' linguaggi.
+
+
+## PIXEL-MEM-001 | Cognee local memory (pilot, not activated)
+
+Macro intervention staged in the independent worktree feature/pixel-mem-001
+from OSS-004 commit 0659e86, preserving ongoing OSS-005 changes.
+See docs/PIXEL-MEM-001.md for security gates, sources and rollback.
+Baseline 352/352 (7.62s); pilot scaffold and guard tests 361/361 (7.81s).
+SDK pinned to 1.6.21; install isolated in %USERPROFILE%/AI/PixelMEM001.
+Pilot runner manual_tests/mem001.ps1 uses two synthetic facts, one fixed
+loopback Nemotron instance, CPU embeddings, and separate write/read processes.
+No production wiring, automatic improvement, cloud fallback or Git data.
+Runtime persistence, resource benchmark, dependency audit and OS-level network
+isolation are pending. Do not mark complete or enable on real projects until
+all gates pass and human review is recorded. Next: finish live SDK validation
+before MEM-002 (validated mission memory).
